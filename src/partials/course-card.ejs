@@ -1,0 +1,35 @@
+
+<article class="course-card">
+  <p class="course-card__category">
+    <%= course.category %>
+  </p>
+
+  <h3>
+    <%= course.title %>
+  </h3>
+
+  <p>
+    <%= course.description %>
+  </p>
+
+  <dl class="course-card__details">
+    <div>
+      <dt data-i18n="courseCard.level">Level</dt>
+      <dd><%= course.level %></dd>
+    </div>
+
+    <div>
+      <dt data-i18n="courseCard.duration">Duration</dt>
+      <dd><%= course.duration %></dd>
+    </div>
+
+    <div>
+      <dt data-i18n="courseCard.price">Price</dt>
+      <dd><%= course.price %></dd>
+    </div>
+  </dl>
+
+  <a href="<%= course.href %>" data-i18n="courseCard.details">
+    See details
+  </a>
+</article>

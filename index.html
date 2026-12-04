@@ -18,20 +18,20 @@
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__content">
-        <h1 id="hero-title">
+        <h1 id="hero-title" data-i18n="home.hero.title">
           Find the Right IT Course for Your Goals
         </h1>
 
-        <p>
+        <p data-i18n="home.hero.description">
           Explore practical IT courses in development, data, design and more.
           Compare skills, levels and duration in one place.
         </p>
 
-        <a class="hero__link" href="courses.html">
+        <a class="hero__link" href="courses.html" data-i18n="home.hero.browse">
           Browse courses
         </a>
       </div>
-
+   
       <picture class="hero__media">
         <source
           media="(max-width: 767px)"
@@ -45,7 +45,7 @@
 
         <source
           srcset="
-            src/assets/images/hero-desktop-1440.webp 1440w,
+            src/assets/images/hero-desktop-1440.webp 1280w,
             src/assets/images/hero-desktop-2880.webp 2880w
           "
           sizes="100vw"
@@ -54,8 +54,8 @@
 
         <img
           src="src/assets/images/hero-desktop-1440.webp"
-          width="1440"
-          height="720"
+          width="1280"
+          height="560"
           alt="Student studying an IT course on a laptop"
         >
       </picture>
@@ -69,7 +69,7 @@
         What we are teaching
       </p>
 
-      <h2 id="popular-courses-title">
+      <h2 id="popular-courses-title" data-i18n="home.popular.title">
         Popular courses
       </h2>
 
@@ -80,105 +80,46 @@
         <button type="button">Frontend</button>
         <button type="button">Data Science</button>
         <button type="button">QA</button>
-        <button type="button">All categories</button>
+        <a href="courses.html">All categories</a>
       </div>
 
+      
       <div class="popular-courses__list">
-        <article class="course-card">
-          <p class="course-card__category">DevOps</p>
+        <%
+          const featuredCourses = [
+            {
+              category: "DevOps",
+              title: "Introduction to Networking",
+              description: "Master networking basics: IP, DNS, routing and troubleshooting.",
+              level: "Beginner",
+              duration: "6 weeks",
+              price: "$120",
+              href: "course-details.html"
+            },
+            {
+              category: "Backend",
+              title: "Python for Backend",
+              description: "Build and deploy a real REST API with Django and PostgreSQL.",
+              level: "Beginner",
+              duration: "6 weeks",
+              price: "$120",
+              href: "course-details.html"
+            },
+            {
+              category: "Frontend",
+              title: "React & TypeScript Essentials",
+              description: "Create modern interfaces with React, TypeScript and reusable components.",
+              level: "Intermediate",
+              duration: "7 weeks",
+              price: "$135",
+              href: "course-details.html"
+            }
+          ];
+        %>
 
-          <h3>Introduction to Networking</h3>
-
-          <p>
-            Master networking basics: IP, DNS,
-            routing and troubleshooting.
-          </p>
-
-          <dl class="course-card__details">
-            <div>
-              <dt>Level</dt>
-              <dd>Beginner</dd>
-            </div>
-
-            <div>
-              <dt>Duration</dt>
-              <dd>6 weeks</dd>
-            </div>
-
-            <div>
-              <dt>Price</dt>
-              <dd>$120</dd>
-            </div>
-          </dl>
-
-          <a href="course-details.html">
-            See details
-          </a>
-        </article>
-
-        <article class="course-card">
-          <p class="course-card__category">Backend</p>
-
-          <h3>Python for Backend</h3>
-
-          <p>
-            Build and deploy a real REST API with
-            Django and PostgreSQL.
-          </p>
-
-          <dl class="course-card__details">
-            <div>
-              <dt>Level</dt>
-              <dd>Beginner</dd>
-            </div>
-
-            <div>
-              <dt>Duration</dt>
-              <dd>6 weeks</dd>
-            </div>
-
-            <div>
-              <dt>Price</dt>
-              <dd>$120</dd>
-            </div>
-          </dl>
-
-          <a href="course-details.html">
-            See details
-          </a>
-        </article>
-
-        <article class="course-card">
-          <p class="course-card__category">Frontend</p>
-
-          <h3>React &amp; TypeScript Essentials</h3>
-
-          <p>
-            Create modern interfaces with React,
-            TypeScript and reusable components.
-          </p>
-
-          <dl class="course-card__details">
-            <div>
-              <dt>Level</dt>
-              <dd>Intermediate</dd>
-            </div>
-
-            <div>
-              <dt>Duration</dt>
-              <dd>7 weeks</dd>
-            </div>
-
-            <div>
-              <dt>Price</dt>
-              <dd>$135</dd>
-            </div>
-          </dl>
-
-          <a href="course-details.html">
-            See details
-          </a>
-        </article>
+        <% featuredCourses.forEach((course) => { %>
+          <%- include("src/partials/course-card.ejs", { course }) %>
+        <% }); %>
       </div>
 
       <a class="popular-courses__more-link" href="courses.html">
@@ -194,7 +135,7 @@
         Why learn with us
       </p>
 
-      <h2 id="core-principles-title">
+      <h2 id="core-principles-title" data-i18n="home.principles.title">
         Our core principles
       </h2>
 
@@ -236,7 +177,7 @@
         Testimonials
       </p>
 
-      <h2 id="testimonials-title">
+      <h2 id="testimonials-title" data-i18n="home.testimonials.title">
         Hear what our students say about us
       </h2>
 
@@ -338,7 +279,7 @@
       class="learning-cta"
       aria-labelledby="learning-cta-title"
     >
-      <h2 id="learning-cta-title">
+      <h2 id="learning-cta-title" data-i18n="home.cta.title">
         Build practical IT skills with us
       </h2>
 

@@ -28,7 +28,7 @@
         </ol>
       </nav>
 
-      <h1 id="courses-title">
+      <h1 id="courses-title" data-i18n="courses.title">
         All courses
       </h1>
 
@@ -42,18 +42,18 @@
       class="courses-catalog"
       aria-labelledby="courses-catalog-title"
     >
-      <h2 id="courses-catalog-title">
+      <h2 id="courses-catalog-title" data-i18n="courses.catalog.title">
         Course catalog
       </h2>
 
       <aside class="filters" aria-labelledby="filters-title">
-        <h3 id="filters-title">
+        <h3 id="filters-title" data-i18n="courses.filters.title">
           Filters
         </h3>
 
         <form class="filters__form">
           <fieldset>
-            <legend>Category</legend>
+            <legend data-i18n="courses.filters.category">Category</legend>
 
             <label>
               <input
@@ -111,7 +111,7 @@
           </fieldset>
 
           <fieldset>
-            <legend>Level</legend>
+            <legend data-i18n="courses.filters.level">Level</legend>
 
             <label>
               <input
@@ -142,7 +142,7 @@
           </fieldset>
 
           <fieldset>
-            <legend>Duration</legend>
+            <legend data-i18n="courses.filters.duration">Duration</legend>
 
             <label>
               <input
@@ -174,7 +174,7 @@
           </fieldset>
 
           <fieldset>
-            <legend>Price</legend>
+            <legend data-i18n="courses.filters.price">Price</legend>
 
             <label>
               <input
@@ -216,224 +216,71 @@
           6 courses
         </p>
 
-        <div class="courses-list__grid">
-          <article class="course-card">
-            <p class="course-card__category">
-              DevOps
-            </p>
+        
+      <div class="courses-list__grid">
+        <%
+          const catalogCourses = [
+            {
+              category: "DevOps",
+              title: "Introduction to Networking",
+              description: "Master networking basics: IP, DNS, routing and troubleshooting.",
+              level: "Beginner",
+              duration: "6 weeks",
+              price: "$120",
+              href: "course-details.html"
+            },
+            {
+              category: "Backend",
+              title: "Python for Backend",
+              description: "Build and deploy a real REST API with Django and PostgreSQL.",
+              level: "Beginner",
+              duration: "6 weeks",
+              price: "$120",
+              href: "course-details.html"
+            },
+            {
+              category: "Frontend",
+              title: "React & TypeScript Essentials",
+              description: "Create modern interfaces with React, TypeScript and reusable components.",
+              level: "Intermediate",
+              duration: "7 weeks",
+              price: "$135",
+              href: "course-details.html"
+            },
+            {
+              category: "Data Science",
+              title: "Python for Data Analysis",
+              description: "Analyze datasets using Python, Pandas and data visualization tools.",
+              level: "Beginner",
+              duration: "6 weeks",
+              price: "$125",
+              href: "course-details.html"
+            },
+            {
+              category: "QA",
+              title: "Software Testing",
+              description: "Learn test design, bug reporting and essential manual QA techniques.",
+              level: "Beginner",
+              duration: "5 weeks",
+              price: "$95",
+              href: "course-details.html"
+            },
+            {
+              category: "DevOps",
+              title: "Docker & CI/CD Foundations",
+              description: "Containerize applications and automate delivery with CI/CD pipeline.",
+              level: "Advanced",
+              duration: "8 weeks",
+              price: "$160",
+              href: "course-details.html"
+            }
+          ];
+        %>
 
-            <h3>
-              Introduction to Networking
-            </h3>
-
-            <p>
-              Master networking basics: IP, DNS,
-              routing and troubleshooting.
-            </p>
-
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Beginner</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>6 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$120</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
-
-          <article class="course-card">
-            <p class="course-card__category">
-              Backend
-            </p>
-
-            <h3>
-              Python for Backend
-            </h3>
-
-            <p>
-              Build and deploy a real REST API with
-              Django and PostgreSQL.
-            </p>
-
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Beginner</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>6 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$120</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
-
-          <article class="course-card">
-            <p class="course-card__category">
-              Frontend
-            </p>
-
-            <h3>
-              React &amp; TypeScript Essentials
-            </h3>
-
-            <p>
-              Create modern interfaces with React,
-              TypeScript and reusable components.
-            </p>
-
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Beginner</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>7 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$135</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
-
-          <article class="course-card">
-            <p class="course-card__category">
-              Data Science
-            </p>
-
-            <h3>
-              Python for Data Analysis
-            </h3>
-
-            <p>
-              Analyze datasets using Python, Pandas
-              and data visualization tools.
-            </p>
-
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Beginner</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>6 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$125</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
-
-          <article class="course-card">
-            <p class="course-card__category">
-              QA
-            </p>
-
-            <h3>
-              Software Testing
-            </h3>
-
-            <p>
-              Learn test design, bug reporting and
-              essential manual QA techniques.
-            </p>
-
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Beginner</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>5 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$95</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
-
-          <article class="course-card">
-            <p class="course-card__category">
-              DevOps
-            </p>
-
-            <h3>
-              Docker &amp; CI/CD Foundations
-            </h3>
-
-            <p>
-              Containerize applications and
-              automate delivery with CI/CD pipeline.
-            </p>
-
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Advanced</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>8 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$160</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
-        </div>
-
+        <% catalogCourses.forEach((course) => { %>
+          <%- include("src/partials/course-card.ejs", { course }) %>
+        <% }); %>
+      </div>
         <nav
           class="pagination"
           aria-label="Courses pagination"
