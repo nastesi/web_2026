@@ -1,0 +1,40 @@
+@use "../abstracts/variables" as v;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  font-family: v.$font-family-base;
+  font-size: v.$font-size-base;
+  color: v.$color-text-primary;
+
+  background-color: v.$color-background;
+}
+
+main {
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  border: 0;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid v.$color-primary;
+  outline-offset: 3px;
+}

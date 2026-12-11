@@ -1,6 +1,56 @@
-// _typography.scss
-@use "../abstracts/functions" as *;
+@use "../abstracts/mixins" as m;
+@use "../abstracts/variables" as v;
+@use "../abstracts/functions" as f;
 
-h1 { font-size: rem(32); }
-h2 { font-size: rem(24); }
-p  { font-size: rem(16); line-height: 1.6; }
+h1,
+h2,
+h3 {
+  font-family: v.$font-family-base;
+  color: v.$color-text-primary;
+}
+
+h1 {
+  @include m.typography(32px, 40px, 600);
+
+  @include m.media-tablet {
+    @include m.typography(40px, 48px, 600);
+  }
+
+  @include m.media-desktop {
+    @include m.typography(48px, 56px, 600);
+  }
+}
+
+h2 {
+  @include m.typography(28px, 36px, 600);
+
+  @include m.media-tablet {
+    @include m.typography(32px, 40px, 600);
+  }
+
+  @include m.media-desktop {
+    @include m.typography(40px, 48px, 600);
+  }
+}
+
+h3 {
+  @include m.typography(24px, 32px, 600);
+
+  @include m.media-tablet {
+    @include m.typography(28px, 36px, 600);
+  }
+
+  @include m.media-desktop {
+    @include m.typography(32px, 40px, 600);
+  }
+}
+
+p,
+li,
+label,
+input,
+select,
+button,
+a {
+  line-height: 1.5;
+}

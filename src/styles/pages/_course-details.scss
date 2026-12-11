@@ -1,0 +1,394 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.course-details {
+  @include m.container;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$spacing-5;
+
+  padding-top: v.$spacing-4;
+  padding-bottom: v.$spacing-8;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-2;
+
+    h1 {
+      margin-top: v.$spacing-2;
+    }
+
+    > p {
+      color: v.$color-text-secondary;
+    }
+  }
+
+  &__instructor {
+    margin-top: v.$spacing-1;
+
+    p {
+      font-weight: 600;
+    }
+  }
+
+  &__meta {
+    @include m.grid(2, v.$spacing-3);
+
+    margin-top: v.$spacing-2;
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    dt {
+      font-size: 0.875rem;
+      color: v.$color-grey-400;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+
+  @include m.media-tablet {
+    &__meta {
+      @include m.grid(4, v.$spacing-3);
+    }
+  }
+
+  @include m.media-desktop {
+    grid-template-columns: 360px minmax(0, 1fr);
+    column-gap: v.$spacing-6;
+
+    &__header {
+      grid-column: 1 / -1;
+    }
+
+    .course-enrollment-card {
+      grid-column: 1;
+    }
+
+    .course-learning,
+    .course-audience {
+      grid-column: 2;
+    }
+
+    .course-program,
+    .course-instructor,
+    .student-reviews {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.course-enrollment-card {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-3;
+
+  padding: v.$spacing-4;
+
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-grey-200;
+  border-radius: v.$border-radius-md;
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 12px 24px;
+
+    font-weight: 600;
+    color: v.$color-surface;
+
+    background-color: v.$color-primary;
+    border-radius: v.$border-radius-sm;
+  }
+
+  > p {
+    color: v.$color-text-secondary;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-1;
+
+    li {
+      position: relative;
+      padding-left: 20px;
+
+      &::before {
+        content: "✓";
+
+        position: absolute;
+        left: 0;
+
+        color: v.$color-success;
+      }
+    }
+  }
+
+  dl {
+    margin-top: v.$spacing-2;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: v.$spacing-2;
+    }
+
+    dt {
+      color: v.$color-grey-400;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+    }
+  }
+}
+
+.course-learning,
+.course-audience {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-3;
+
+  h2 {
+    margin-bottom: v.$spacing-1;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-2;
+  }
+
+  li {
+    position: relative;
+    padding-left: 20px;
+
+    &::before {
+      content: "•";
+
+      position: absolute;
+      left: 0;
+
+      color: v.$color-primary;
+    }
+  }
+}
+
+.course-audience {
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-2;
+
+    & + section {
+      margin-top: v.$spacing-3;
+    }
+  }
+
+  h3 {
+    font-size: 1.125rem;
+  }
+}
+
+.course-program {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-2;
+
+  > p {
+    margin-bottom: v.$spacing-2;
+    color: v.$color-text-secondary;
+  }
+
+  details {
+    padding: v.$spacing-3 0;
+
+    border-bottom: 1px solid v.$color-grey-200;
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    p {
+      margin-top: v.$spacing-2;
+      color: v.$color-text-secondary;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: v.$spacing-1;
+
+      margin-top: v.$spacing-2;
+      padding-left: v.$spacing-3;
+
+      list-style: disc;
+    }
+  }
+}
+
+.course-instructor {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-3;
+}
+
+.instructor-card {
+  padding: v.$spacing-4;
+
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-grey-200;
+  border-radius: v.$border-radius-md;
+
+  h3 {
+    margin-bottom: v.$spacing-1;
+    font-size: 1.25rem;
+  }
+
+  p + p {
+    margin-top: v.$spacing-2;
+  }
+
+  p {
+    color: v.$color-text-secondary;
+  }
+}
+
+.student-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-4;
+
+  &__list {
+    @include m.row(v.$grid-gutter-mobile);
+
+    .review-card {
+      @include m.col(12);
+    }
+  }
+
+  @include m.media-tablet {
+    &__list {
+      gap: v.$grid-gutter-desktop;
+
+      .review-card {
+        @include m.col(6);
+      }
+    }
+  }
+
+  @include m.media-desktop {
+    &__list {
+      .review-card {
+        @include m.col(4);
+      }
+    }
+  }
+}
+
+.course-details {
+  padding-top: 0;
+
+  &__header {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: v.$spacing-6 max(v.$spacing-2, calc((100vw - v.$container-width) / 2)) v.$spacing-7;
+    color: v.$color-surface;
+    background: linear-gradient(110deg, #332947, #493080 52%, v.$color-primary);
+
+    h1,
+    h2,
+    h3,
+    p,
+    a { color: v.$color-surface; }
+
+    .breadcrumbs li { color: rgb(255 255 255 / 80%); }
+  }
+
+  &__instructor {
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    padding-left: 72px;
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #8d8797;
+    }
+  }
+
+  &__meta {
+    justify-content: start;
+
+    div {
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid rgb(255 255 255 / 60%);
+      border-radius: v.$border-radius-sm;
+    }
+
+    dt { color: rgb(255 255 255 / 80%); }
+    dd { color: v.$color-surface; }
+  }
+}
+
+.course-enrollment-card,
+.course-learning,
+.course-audience,
+.course-program,
+.course-instructor,
+.student-reviews .review-card {
+  background: v.$color-surface;
+  border: 1px solid v.$color-primary;
+  border-radius: v.$border-radius-md;
+  box-shadow: 0 4px 12px rgb(50 30 95 / 15%);
+}
+
+.course-learning,
+.course-audience,
+.course-program,
+.course-instructor {
+  padding: v.$spacing-4;
+}
+
+.course-enrollment-card {
+  h2 { color: v.$color-primary; }
+  > p { padding-bottom: v.$spacing-2; border-bottom: 1px solid v.$color-grey-300; text-align: center; }
+  ul { padding-bottom: v.$spacing-3; border-bottom: 1px solid v.$color-grey-300; }
+  dd { color: v.$color-primary; }
+}
+
+.course-program details {
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: v.$color-primary; font-size: 1.3rem; }
+  &[open] summary::after { content: "−"; }
+}
+
+.student-reviews > h2 { text-align: center; }

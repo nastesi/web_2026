@@ -1,0 +1,38 @@
+@use "../abstracts/variables" as v;
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-2;
+
+  padding: v.$spacing-4;
+
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-grey-200;
+  border-radius: v.$border-radius-md;
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+  }
+
+  time,
+  header p {
+    font-size: 0.875rem;
+    color: v.$color-grey-400;
+  }
+
+  blockquote {
+    margin: 0;
+
+    p {
+      color: v.$color-text-secondary;
+      line-height: 1.6;
+    }
+  }
+}

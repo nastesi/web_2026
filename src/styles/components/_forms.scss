@@ -1,0 +1,229 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.enrollment-form {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-3;
+
+  fieldset,
+  &__confirmation {
+    padding: v.$spacing-4;
+
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-grey-200;
+    border-radius: v.$border-radius-md;
+
+    box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  }
+
+  fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-3;
+  }
+
+  legend {
+    padding: 0 4px;
+
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .personal-details {
+    @include m.media-tablet {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: v.$spacing-3;
+
+      legend {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-1;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 10px 12px;
+
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-grey-300;
+    border-radius: v.$border-radius-sm;
+  }
+
+  .payment-options {
+    @include m.grid(1, v.$spacing-2);
+
+    @include m.media-tablet {
+      @include m.grid(2, v.$spacing-2);
+    }
+  }
+
+  .payment-option {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: v.$spacing-2;
+    align-items: start;
+
+    padding: v.$spacing-3;
+
+    border: 1px solid v.$color-grey-200;
+    border-radius: v.$border-radius-md;
+
+    cursor: pointer;
+
+    input {
+      width: 18px;
+      height: 18px;
+      min-height: auto;
+
+      accent-color: v.$color-primary;
+    }
+
+    > span {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+
+  &__confirmation {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-2;
+
+    label {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: v.$spacing-2;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-height: auto;
+
+      accent-color: v.$color-primary;
+    }
+
+    button {
+      align-self: flex-start;
+
+      min-height: 48px;
+      padding: 12px 24px;
+
+      font-weight: 600;
+      color: v.$color-surface;
+
+      background-color: v.$color-primary;
+      border-radius: v.$border-radius-sm;
+    }
+
+    p {
+      color: v.$color-text-secondary;
+    }
+  }
+}
+
+.enrollment-form {
+  @include m.media-tablet {
+    fieldset:first-of-type {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: v.$spacing-3;
+
+      legend {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
+
+.payment-options {
+  @include m.grid(1, v.$spacing-3);
+
+  @include m.media-tablet {
+    @include m.grid(2, v.$spacing-3);
+  }
+
+  label {
+    padding: v.$spacing-3;
+
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-grey-200;
+    border-radius: v.$border-radius-md;
+
+    cursor: pointer;
+  }
+}
+
+.order-summary {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-3;
+
+  padding: v.$spacing-4;
+
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-grey-200;
+  border-radius: v.$border-radius-md;
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-2;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: v.$spacing-2;
+    }
+
+    dt {
+      color: v.$color-grey-400;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-1;
+
+    li {
+      position: relative;
+      padding-left: 20px;
+
+      &::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+
+        color: v.$color-success;
+      }
+    }
+  }
+}

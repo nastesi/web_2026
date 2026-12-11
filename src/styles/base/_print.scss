@@ -1,0 +1,35 @@
+@media print {
+  .site-header,
+  .site-footer,
+  .site-header__burger,
+  .pagination,
+  .courses-catalog__filters-button,
+  .filters,
+  button {
+    display: none !important;
+  }
+
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  main {
+    width: 100%;
+    max-width: none;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .course-card,
+  .review-card,
+  .order-summary,
+  .course-enrollment-card,
+  .instructor-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

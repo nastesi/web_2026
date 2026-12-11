@@ -1,6 +1,22 @@
-// _functions.scss
 @use "sass:math";
+@use "sass:color";
 
-@function rem($px, $base: 16) {
-  @return math.div($px, $base) * 1rem;
+@function rem($value, $base: 16px) {
+  @if math.is-unitless($value) {
+    @return math.div($value, 16) * 1rem;
+  }
+
+  @if math.unit($value) == "px" {
+    @return math.div($value, $base) * 1rem;
+  }
+
+  @error "rem() expects a unitless number or a px value.";
+}
+
+@function tint($color-value, $percentage) {
+  @return color.mix(white, $color-value, $percentage);
+}
+
+@function shade($color-value, $percentage) {
+  @return color.mix(black, $color-value, $percentage);
 }

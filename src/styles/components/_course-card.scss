@@ -1,0 +1,65 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  gap: v.$spacing-2;
+
+  padding: v.$spacing-3;
+
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-grey-200;
+  border-radius: v.$border-radius-md;
+
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+
+  > p:first-of-type {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: v.$color-primary;
+  }
+
+  > p:not(:first-of-type) {
+    color: v.$color-text-secondary;
+  }
+
+  dl {
+    @include m.grid(3, v.$spacing-2);
+
+    margin-top: auto;
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    dt {
+      font-size: 0.75rem;
+      color: v.$color-grey-400;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+
+  > a {
+    align-self: flex-start;
+
+    margin-top: v.$spacing-1;
+
+    font-weight: 600;
+    color: v.$color-primary;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}

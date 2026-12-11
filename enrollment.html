@@ -10,16 +10,15 @@
   >
 
   <title>IT School | Enrollment</title>
+
+  <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
 
 <body>
   <%- include("src/partials/header.ejs") %>
 
-  <main>
-    <section
-      class="enrollment-hero"
-      aria-labelledby="enrollment-title"
-    >
+  <main class="enrollment-page">
+    <header class="enrollment-page__header">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
           <li>
@@ -50,16 +49,12 @@
         Fill in your details and choose how to pay.
         You will get a confirmation by email.
       </p>
-    </section>
+    </header>
 
     <section
-      class="enrollment"
-      aria-labelledby="enrollment-form-title"
+      class="enrollment-page__content"
+      aria-labelledby="enrollment-title"
     >
-      <h2 id="enrollment-form-title">
-        Enrollment details
-      </h2>
-
       <form
         class="enrollment-form"
         method="post"
@@ -152,32 +147,34 @@
             Payment plan
           </p>
 
-          <label class="payment-option">
-            <input
-              type="radio"
-              name="paymentPlan"
-              value="full"
-              checked
-            >
+          <div class="payment-options">
+            <label class="payment-option">
+              <input
+                type="radio"
+                name="paymentPlan"
+                value="full"
+                checked
+              >
 
-            <span>
-              <strong>Pay in full</strong>
-              <span>$120 today</span>
-            </span>
-          </label>
+              <span>
+                <strong>Pay in full</strong>
+                <span>$120 today</span>
+              </span>
+            </label>
 
-          <label class="payment-option">
-            <input
-              type="radio"
-              name="paymentPlan"
-              value="installments"
-            >
+            <label class="payment-option">
+              <input
+                type="radio"
+                name="paymentPlan"
+                value="installments"
+              >
 
-            <span>
-              <strong>3 installments</strong>
-              <span>3 × $40, total $120</span>
-            </span>
-          </label>
+              <span>
+                <strong>3 installments</strong>
+                <span>3 × $40, total $120</span>
+              </span>
+            </label>
+          </div>
         </fieldset>
 
         <div class="enrollment-form__confirmation">
