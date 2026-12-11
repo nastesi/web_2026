@@ -3,13 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <meta
     name="description"
     content="Browse practical IT courses by category, level, duration and price."
   >
-
+  <script type="module" src="/src/js/mobile-ui.js"></script>
   <title>IT School | Courses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="/src/styles/main.scss">
+
   <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
 
@@ -47,19 +54,38 @@
         Course catalog
       </h2>
 
+      
       <button
         class="courses-catalog__filters-button"
         type="button"
+        aria-controls="course-filters"
+        aria-expanded="false"
       >
-        Filters
+        <span>Filters</span>
+        <svg width="28" height="28" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="2.5" stroke-linecap="round"
+            aria-hidden="true">
+          <path d="M3 5h18M6 12h12M9 19h6"/>
+        </svg>
       </button>
 
-      <aside class="filters" aria-labelledby="filters-title">
-        <h3 id="filters-title">
-          Filters
-        </h3>
 
-        <form class="filters__form">
+      
+      <aside class="filters" id="course-filters" aria-labelledby="filters-title">
+        <div class="filters__header">
+          <h3 id="filters-title">Filters</h3>
+
+          <button
+            class="filters__clear"
+            type="reset"
+            form="course-filter-form"
+          >
+            Clear
+          </button>
+        </div>
+
+        <form class="filters__form" id="course-filter-form">
           <fieldset>
             <legend>Category</legend>
 
@@ -213,9 +239,11 @@
             </label>
           </fieldset>
 
-          <button type="reset">
-            Clear filters
-          </button>
+          <div class="filters__actions">
+            <button type="submit" class="filters__apply">
+              Apply filters
+            </button>
+          </div>
         </form>
       </aside>
 

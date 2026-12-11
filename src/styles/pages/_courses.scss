@@ -26,6 +26,7 @@
 
   position: relative;
 
+  padding-top: 24px;
   padding-bottom: v.$spacing-7;
 
   > h2 {
@@ -48,8 +49,10 @@
     gap: v.$spacing-5;
     align-items: start;
 
+    padding-top: 48px;
     padding-bottom: v.$spacing-8;
   }
+
 }
 
 .filters {
@@ -175,16 +178,15 @@
   }
 }
 
+
 .pagination {
-  margin-top: v.$spacing-5;
+  margin-top: 40px;
 
   ol {
-    @include m.flex(
-      row,
-      center,
-      center,
-      v.$spacing-2
-    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
   }
 
   a {
@@ -192,20 +194,41 @@
     align-items: center;
     justify-content: center;
 
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
 
-    background-color: v.$color-grey-100;
-    border-radius: v.$border-radius-sm;
+    color: #6d3df5;
+    background: #fff;
+    border: 1px solid #b0a8ba;
+    border-radius: 10px;
 
-    &:hover,
-    &:focus-visible,
+    font-family: v.$font-family-base;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    text-decoration: none;
+
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+
     &[aria-current="page"] {
-      color: v.$color-surface;
-      background-color: v.$color-primary;
+      color: #fff;
+      background: #6d3df5;
+      border-color: #6d3df5;
+    }
+
+    &:hover:not([aria-current="page"]),
+    &:focus-visible:not([aria-current="page"]) {
+      color: #6d3df5;
+      border-color: #6d3df5;
+      background: #fdf7ff;
     }
   }
 }
+
 
 .courses-catalog {
   &__filters-button {
@@ -235,21 +258,84 @@
   }
 }
 
+
 .courses-list .course-card {
   border-color: v.$color-grey-200;
   box-shadow: 0 4px 12px rgb(50 30 95 / 14%);
 
-  &__category {
+  > .course-card__category {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     align-self: flex-start;
-    padding: 6px 14px;
-    color: v.$color-surface;
-    background: v.$color-primary;
+
+    width: max-content;
+    max-width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: 8px 16px;
+
+    color: #fff;
+    background: #6d3df5;
+    border: none;
     border-radius: 999px;
-    font-size: 0.75rem;
+    box-shadow: none;
+
+    font-family: v.$font-family-base;
+    font-size: 14px;
     font-weight: 700;
+    line-height: 20px;
+    white-space: nowrap;
   }
 
-  > p:not(:first-of-type) { padding-bottom: v.$spacing-2; border-bottom: 1px solid v.$color-grey-300; }
+
+  .course-card__details {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(0, 1fr)
+      minmax(0, 0.7fr);
+    column-gap: 12px;
+
+    div {
+      min-width: 0;
+    }
+
+    dd {
+      font-size: 14px;
+      white-space: nowrap;
+    }
+  }
+
+
+  .course-card__details {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(0, 1fr)
+      minmax(0, 0.65fr);
+    column-gap: 8px;
+
+    div {
+      min-width: 0;
+    }
+
+    dd {
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 359px) {
+      dt,
+      dd {
+        font-size: 12px;
+      }
+    }
+  }
+
+
+  > p:not(:first-of-type) {
+    padding-bottom: v.$spacing-2;
+    border-bottom: 1px solid v.$color-grey-300;
+  }
 
   > a {
     align-self: stretch;
@@ -257,7 +343,161 @@
     border: 2px solid v.$color-primary;
     border-radius: v.$border-radius-sm;
     text-align: center;
+
     &:hover,
-    &:focus-visible { color: v.$color-surface; background: v.$color-primary; text-decoration: none; }
+    &:focus-visible {
+      color: #fff;
+      background: v.$color-primary;
+      text-decoration: none;
+    }
+  }
+}
+
+
+@media (max-width: 1279px) {
+  .courses-catalog {
+    &__filters-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+
+      color: #fff;
+      background: #6d3df5;
+      border: 1px solid #6d3df5;
+      border-radius: 10px;
+
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 28px;
+      text-align: left;
+      cursor: pointer;
+
+      svg {
+        flex: 0 0 28px;
+      }
+    }
+  }
+
+  .filters.is-open {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    background: #fdf7ff;
+    border: 1px solid #6d3df5;
+    border-radius: 10px;
+  }
+}
+
+.filters {
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__clear {
+    padding: 8px 12px;
+    color: #6d3df5;
+    background: transparent;
+    border: none;
+    font-weight: 600;
+  }
+
+  &__apply {
+    min-height: 44px;
+    padding: 10px 24px;
+    color: #fff;
+    background: #6d3df5;
+    border: 1px solid #6d3df5;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  @media (min-width: 1280px) {
+    &__actions {
+      justify-content: flex-end;
+    }
+  }
+}
+
+.courses-list .course-card[hidden],
+.courses-list .pagination[hidden] {
+  display: none;
+}
+
+
+.filters {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+
+    h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 700;
+    }
+  }
+
+  .filters__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+
+    width: auto;
+    min-height: 32px;
+    margin: 0;
+    padding: 4px 8px;
+
+    color: #b7a2d7;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    box-shadow: none;
+
+    font-family: v.$font-family-base;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: #6d3df5;
+      background: transparent;
+      border: none;
+    }
+  }
+
+  &__actions {
+    justify-content: center;
+  }
+
+  .filters__apply {
+    min-height: 44px;
+    padding: 10px 24px;
+    color: #fff;
+    background: #6d3df5;
+    border: 1px solid #6d3df5;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 767px) {
+    &__header h3 {
+      font-size: 18px;
+      line-height: 28px;
+    }
   }
 }

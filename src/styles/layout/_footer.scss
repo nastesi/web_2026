@@ -14,6 +14,7 @@
     gap: 24px;
     width: 100%;
     max-width: 1140px;
+    min-width: 0;
     margin-inline: auto;
   }
 
@@ -24,12 +25,16 @@
     gap: 16px;
     width: 289px;
     max-width: 100%;
+    min-width: 0;
 
     p {
+      width: 100%;
+      max-width: 289px;
       margin: 0;
+      color: #fff;
       font-size: 18px;
       line-height: 28px;
-      color: #fff;
+      overflow-wrap: normal;
     }
   }
 
@@ -37,7 +42,9 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    height: 48px;
+    min-height: 48px;
+    max-width: 100%;
+    flex-shrink: 0;
     color: #fdf7ff;
     font: 800 18px/24px "Inter", sans-serif;
     white-space: nowrap;
@@ -46,6 +53,7 @@
       display: block;
       width: 48px;
       height: 48px;
+      flex: 0 0 48px;
       object-fit: contain;
     }
   }
@@ -54,9 +62,13 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
+    width: 100%;
+    min-width: 0;
   }
 
   &__nav {
+    min-width: 0;
+
     ul {
       display: flex;
       flex-direction: column;
@@ -65,9 +77,15 @@
 
     a {
       display: block;
+      width: fit-content;
+      color: #fff;
       font-size: 16px;
       line-height: 24px;
-      color: #fff;
+
+      &:hover,
+      &:focus-visible {
+        color: #b7a2d7;
+      }
     }
   }
 
@@ -75,13 +93,19 @@
     display: none;
   }
 
+  &__mobile-only {
+    display: list-item;
+  }
+
   &__social {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    min-width: 0;
 
     > p {
       margin: 0;
+      color: #fff;
       font-size: 16px;
       line-height: 24px;
     }
@@ -89,6 +113,7 @@
     ul {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 16px;
     }
 
@@ -114,23 +139,37 @@
     padding: 48px 24px;
 
     &__container {
-      flex-direction: row;
+      display: grid;
+      grid-template-columns:
+        minmax(220px, 0.9fr)
+        minmax(0, 1.4fr);
+      align-items: start;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 64px;
+      gap: clamp(24px, 4vw, 64px);
+    }
+
+    &__brand {
+      width: 100%;
+      max-width: 289px;
     }
 
     &__links {
-      width: 588px;
-      max-width: 100%;
-      flex-direction: row;
-      gap: 64px;
+      display: grid;
+      grid-template-columns:
+        minmax(100px, 1fr)
+        minmax(184px, 1.2fr);
+      align-items: start;
+      gap: clamp(16px, 2.5vw, 40px);
     }
 
     &__nav,
     &__social {
-      width: 262px;
-      flex-shrink: 0;
+      width: auto;
+      min-width: 0;
+    }
+
+    &__social ul {
+      gap: clamp(8px, 1vw, 16px);
     }
 
     &__desktop-only {
@@ -143,6 +182,26 @@
   }
 
   @media (min-width: 1280px) {
-    padding-inline: max(24px, calc((100vw - 1140px) / 2));
+    padding-inline: max(
+      24px,
+      calc((100% - 1140px) / 2)
+    );
+
+    &__container {
+      grid-template-columns:
+        289px
+        minmax(0, 588px);
+      gap: 64px;
+    }
+
+    &__links {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+      gap: 64px;
+    }
+
+    &__social ul {
+      gap: 16px;
+    }
   }
 }

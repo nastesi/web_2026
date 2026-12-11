@@ -17,10 +17,11 @@
     line-height: 1.35;
   }
 
-  > p:first-of-type {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: v.$color-primary;
+  > .course-card__category {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #fff;
+  background: v.$color-primary;
   }
 
   > p:not(:first-of-type) {

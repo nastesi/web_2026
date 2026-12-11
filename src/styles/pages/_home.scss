@@ -1,19 +1,25 @@
 
 @use "../abstracts/variables" as v;
 
+// HOME PAGE
+
 .home-page {
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-width: 0;
   background: #fdf7ff;
 }
+
+// HERO
 
 .hero {
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
-  height: 368px;
+  width: 100%;
+  min-height: 368px;
   padding: 32px 16px;
   overflow: hidden;
   color: #fdf7ff;
@@ -23,12 +29,15 @@
     position: absolute;
     inset: 0;
     z-index: -2;
+    width: 100%;
+    height: 100%;
 
     img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: .2;
+      opacity: 0.2;
     }
   }
 
@@ -37,7 +46,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    opacity: .8;
+    opacity: 0.8;
     background: linear-gradient(
       65.5deg,
       #362b48 40.865%,
@@ -73,14 +82,15 @@
     justify-content: center;
     align-items: center;
     width: 181px;
-    height: 48px;
+    min-height: 48px;
     padding: 10px 24px;
+    border-radius: 10px;
     background: #6d3df5;
     color: #fff;
-    border-radius: 10px;
     font-size: 16px;
     line-height: 24px;
     font-weight: 700;
+    text-decoration: none;
     white-space: nowrap;
 
     &:hover,
@@ -91,7 +101,7 @@
   }
 
   @media (min-width: 768px) {
-    height: 560px;
+    min-height: 560px;
     padding-inline: 24px;
 
     &__content {
@@ -112,19 +122,21 @@
 
     h1 {
       max-width: 549px;
+      margin-bottom: 24px;
       font-size: 48px;
       line-height: 56px;
-      margin-bottom: 24px;
     }
 
     p {
       max-width: 661px;
+      margin-bottom: 32px;
       font-size: 18px;
       line-height: 28px;
-      margin-bottom: 32px;
     }
   }
 }
+
+// POPULAR COURSES
 
 .popular-courses {
   display: flex;
@@ -132,17 +144,25 @@
   align-items: center;
   gap: 24px;
   width: 100%;
-  height: 1355.5px;
+  min-width: 0;
+  height: auto;
   padding: 24px 16px;
-  color: #1e1926;
-  background: #fdf7ff;
+  color: #fdf7ff;
+
+  background: linear-gradient(
+    58.3deg,
+    #362b48 19.548%,
+    #6d3df5 77.831%
+  );
 
   &__intro {
-    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 16px;
+    width: 100%;
+    max-width: 1140px;
+    min-width: 0;
   }
 
   &__heading {
@@ -155,7 +175,7 @@
 
   &__eyebrow {
     margin: 0;
-    color: #b7a2d7;
+    color: #fdf7ff;
     font-size: 18px;
     line-height: 28px;
     text-align: center;
@@ -163,56 +183,120 @@
 
   &__heading h2 {
     margin: 0;
-    color: #1e1926;
+    color: #fdf7ff;
     font-size: 32px;
     line-height: 40px;
     font-weight: 700;
     text-align: center;
   }
 
+  // CATEGORY FILTERS
+
   &__filters {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    width: 331px;
-    max-width: none;
     gap: 16px;
+    width: 100%;
+    max-width: 1140px;
 
     button,
     a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 40px;
+      flex: 0 0 auto;
+      min-height: 40px;
       padding: 8px 16px;
       border: 2px solid #fdf7ff;
       border-radius: 20px;
-      color: #6d3df5;
-      background: #fff;
+      color: #fdf7ff;
+      background: transparent;
+      font-family: inherit;
       font-size: 14px;
       line-height: 20px;
       font-weight: 700;
+      text-align: center;
+      text-decoration: none;
       white-space: nowrap;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
     }
 
-    button:nth-child(1) { width: 94px; }
-    button:nth-child(2) { width: 101px; }
-    button:nth-child(3) { width: 104px; }
-    button:nth-child(4) { width: 132px; }
-    button:nth-child(5) { width: 59px; }
+    button {
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        color: #362b48;
+        background: #fdf7ff;
+      }
+    }
+
+    button:nth-child(1) {
+      width: 94px;
+    }
+
+    button:nth-child(2) {
+      width: 101px;
+    }
+
+    button:nth-child(3) {
+      width: 104px;
+    }
+
+    button:nth-child(4) {
+      width: 132px;
+    }
+
+    button:nth-child(5) {
+      width: 59px;
+    }
 
     .popular-courses__qa {
       display: none;
     }
 
     .popular-courses__all-link {
-      width: 137px;
-      color: #fff;
-      background: #6d3df5;
-      border-color: #6d3df5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      width: auto;
+      min-width: 168px;
+      min-height: 48px;
+      padding: 10px 24px;
+
+      color: #6d3df5;
+      background: #fff;
+      border: 2px solid #6d3df5;
+      border-radius: 24px;
+
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+
+      box-shadow:
+        0 0 0 4px rgb(109 61 245 / 22%),
+        0 8px 20px rgb(109 61 245 / 20%);
+    }
+
+    .popular-courses__all-link:hover,
+    .popular-courses__all-link:focus-visible {
+      color: #5b2fe0;
+      border-color: #5b2fe0;
+      box-shadow:
+        0 0 0 4px rgb(109 61 245 / 28%),
+        0 10px 24px rgb(109 61 245 / 24%);
     }
   }
+
+  // COURSE GRID
 
   &__list {
     display: grid;
@@ -221,73 +305,142 @@
     gap: 24px;
     width: 100%;
     max-width: 1140px;
+    min-width: 0;
   }
+
+  // GLASS COURSE CARDS
 
   .course-card {
     display: grid;
-    grid-template-rows: 36px minmax(0, 1fr) 48px 44px;
+    grid-template-rows:
+      36px
+      minmax(0, 1fr)
+      auto
+      44px;
     gap: 16px;
-    width: 325px;
-    max-width: 100%;
-    height: 318.5px;
-    min-height: 0;
+
+    width: 100%;
+    max-width: 325px;
+    min-width: 0;
+    min-height: 318.5px;
+    height: auto;
+    margin: 0;
     padding: 16px 24px;
-    overflow: hidden;
-    color: #1e1926;
-    background: rgb(255 255 255 / 97%);
+
+    color: #fdf7ff;
+
+    background:
+      linear-gradient(
+        135deg,
+        rgb(255 255 255 / 18%) 0%,
+        rgb(255 255 255 / 10%) 35%,
+        rgb(255 255 255 / 06%) 60%,
+        rgb(255 255 255 / 12%) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgb(109 61 245 / 18%) 0%,
+        rgb(143 99 255 / 10%) 100%
+      );
+
     border: 1px solid rgb(183 162 215 / 50%);
-    border-radius: 10px;
-    box-shadow: 4px 4px 12px rgb(30 25 38 / 30%);
-    backdrop-filter: blur(8px);
+
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 22%),
+      0 10px 24px rgb(30 25 38 / 18%);
+
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
 
     &:nth-child(3) {
-      height: 342.5px;
+      min-height: 342.5px;
     }
 
-    &__category {
+
+    @media (max-width: 767px) {
+      grid-template-rows: 36px auto auto 44px;
+      row-gap: 16px;
+      min-height: 0;
+
+      &__details {
+        margin-bottom: 0;
+      }
+
+      > a {
+        margin-top: 0;
+        align-self: auto;
+      }
+    }
+
+    // CATEGORY CHIP
+
+    > .course-card__category {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       justify-self: start;
-      width: fit-content;
-      height: 36px;
+      align-self: start;
+
+      width: max-content;
+      max-width: 100%;
+      min-height: 40px;
+      padding: 10px 20px;
       margin: 0;
-      padding: 8px 16px;
-      border-radius: 20px;
+
+      border-radius: 999px;
+      border: none;
+
       color: #fff;
       background: #6d3df5;
+
+      box-shadow: none;
+
       font-size: 14px;
-      font-weight: 700;
       line-height: 20px;
+      font-weight: 700;
+      white-space: nowrap;
     }
+
+    // COURSE CONTENT
 
     &__copy {
       display: flex;
       flex-direction: column;
       gap: 16px;
       min-width: 0;
+
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgb(183 162 215 / 35%);
     }
 
     h3 {
       margin: 0;
+      color: #fdf7ff;
       font-size: 18px;
-      font-weight: 700;
       line-height: 28px;
-      color: #1e1926;
+      font-weight: 700;
+      overflow-wrap: break-word;
     }
 
     &__copy p {
       margin: 0;
-      font-size: 14px;
-      font-weight: 400;
+      color: #fdf7ff;
+      font-size: 16px;
       line-height: 24px;
-      color: #362b48;
+      font-weight: 400;
     }
 
+    // COURSE DETAILS
+
+    
     &__details {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 1fr)
+        minmax(0, 0.65fr);
+      column-gap: 8px;
+      width: 100%;
       margin: 0;
       padding: 0;
       border: 0;
@@ -296,97 +449,108 @@
         display: flex;
         flex-direction: column;
         gap: 8px;
+        min-width: 0;
       }
 
       dt,
       dd {
         margin: 0;
+        color: #fdf7ff;
         font-size: 14px;
         line-height: 20px;
         white-space: nowrap;
       }
 
       dt {
-        color: #7a7282;
         font-weight: 400;
       }
 
       dd {
-        color: #1e1926;
         font-weight: 700;
       }
+
+      @media (max-width: 359px) {
+        dt,
+        dd {
+          font-size: 12px;
+        }
+      }
     }
+
+    // SEE DETAILS BUTTON
 
     > a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      align-self: auto;
+      align-self: end;
+
       width: 100%;
-      min-height: 44px;
+      min-height: 52px;
       margin: 0;
-      padding: 10px 16px;
-      color: #6d3df5;
-      background: #fff;
-      border: 1px solid #6d3df5;
-      border-radius: 10px;
+      padding: 12px 16px;
+
+      color: #fff;
+      background: rgb(255 255 255 / 3%);
+      border: 2px solid rgb(255 255 255 / 85%);
+      border-radius: 16px;
+
       font-size: 14px;
       line-height: 20px;
-      font-weight: 600;
+      font-weight: 700;
       text-align: center;
+      text-decoration: none;
 
-      &:hover,
-      &:focus-visible {
-        color: #fff;
-        background: #6d3df5;
-        text-decoration: none;
-      }
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 15%),
+        0 4px 12px rgb(30 25 38 / 18%);
+    }
+
+    > a:hover,
+    > a:focus-visible {
+      color: #fff;
+      background: rgb(255 255 255 / 8%);
+      border-color: #fff;
+      text-decoration: none;
     }
   }
+
+  // SEE MORE COURSES
 
   &__more-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+
     width: 245px;
-    height: 44px;
+    max-width: 100%;
+    min-height: 44px;
     padding: 10px 20px;
+
     color: #6d3df5;
     background: #fff;
     border: 1px solid #6d3df5;
     border-radius: 10px;
+
     font-size: 14px;
-    font-weight: 600;
     line-height: 20px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+      background: #6d3df5;
+    }
   }
+
+  // TABLET
 
   @media (min-width: 768px) and (max-width: 1279px) {
-    height: auto;
-
-    &__filters {
-      max-width: 100%;
-    }
-
-    &__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .course-card {
-      width: 100%;
-      height: 342.5px;
-    }
-  }
-
-  @media (min-width: 1280px) {
-    height: 710.5px;
-    padding: 48px max(16px, calc((100% - 1140px) / 2));
     gap: 32px;
-    color: #fdf7ff;
-    background: linear-gradient(
-      58.3deg,
-      #362b48 19.548%,
-      #6d3df5 77.831%
-    );
+    padding: 48px 24px;
 
     &__intro {
       gap: 32px;
@@ -396,9 +560,61 @@
       gap: 16px;
     }
 
-    &__eyebrow,
     &__heading h2 {
-      color: #fdf7ff;
+      font-size: 40px;
+      line-height: 48px;
+    }
+
+    &__filters {
+      width: 100%;
+      max-width: 1140px;
+      gap: 16px;
+
+      .popular-courses__qa {
+        display: inline-flex;
+      }
+    }
+
+    &__list {
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .course-card,
+    .course-card:nth-child(3) {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 342.5px;
+      height: auto;
+
+      grid-template-rows:
+        36px
+        minmax(108.5px, 1fr)
+        auto
+        44px;
+
+      gap: 24px;
+    }
+  }
+
+  // DESKTOP
+
+  @media (min-width: 1280px) {
+    min-height: 710.5px;
+    padding: 48px max(
+      16px,
+      calc((100% - 1140px) / 2)
+    );
+    gap: 32px;
+
+    &__intro {
+      gap: 32px;
+    }
+
+    &__heading {
+      gap: 16px;
     }
 
     &__heading h2 {
@@ -406,98 +622,85 @@
       line-height: 48px;
     }
 
-    
-&__filters {
-  width: 1140px;
-  max-width: 100%;
-  gap: 24px;
-
-  button:nth-child(1) { width: 90px; }
-  button:nth-child(2) { width: 100px; }
-  button:nth-child(3) { width: 97px; }
-  button:nth-child(4) { width: 128px; }
-  button:nth-child(5) { width: 55px; }
-
-  .popular-courses__qa {
-    display: inline-flex;
-  }
-
-  button {
-    background: transparent;
-    border-color: #fdf7ff;
-    color: #fdf7ff;
-  }
-
-    .popular-courses__all-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    min-width: 168px;
-    height: 40px;
-    padding: 8px 24px;
-    border: 1px solid #6d3df5;
-    border-radius: 20px;
-    color: #fff;
-    background: #6d3df5;
-    font-size: 14px;
-    line-height: 20px;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: 0 8px 20px rgb(109 61 245 / 24%);
-  }
-}
-
-
-    &__list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    
-    .course-card,
-    .course-card:nth-child(3) {
-      width: 364px;
-      height: 342.5px;
-      grid-template-rows: 36px 108.5px 48px 44px;
+    &__filters {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 1140px;
       gap: 24px;
-      color: #fff;
 
-      background: linear-gradient(
-        135deg,
-        rgb(255 255 255 / 20%),
-        rgb(255 255 255 / 8%) 55%,
-        rgb(255 255 255 / 12%)
-      );
+      button:nth-child(1) {
+        width: 90px;
+      }
 
-      border: 1px solid rgb(183 162 215 / 50%);
+      button:nth-child(2) {
+        width: 100px;
+      }
 
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 30%),
-        4px 4px 12px rgb(30 25 38 / 30%);
+      button:nth-child(3) {
+        width: 97px;
+      }
 
-      backdrop-filter: blur(24px) saturate(140%);
-      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      button:nth-child(4) {
+        width: 128px;
+      }
 
-      h3,
-      .course-card__copy p,
-      .course-card__details dt,
-      .course-card__details dd {
-        color: #fdf7ff;
+      button:nth-child(5) {
+        width: 55px;
+      }
+
+      .popular-courses__qa {
+        display: inline-flex;
+      }
+
+      .popular-courses__all-link {
+        width: auto;
+        min-width: 168px;
+        padding: 8px 24px;
       }
     }
 
+    &__list {
+      width: 100%;
+      max-width: 1140px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .course-card,
+    .course-card:nth-child(3) {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 342.5px;
+      height: auto;
+
+      grid-template-rows:
+        36px
+        minmax(108.5px, 1fr)
+        auto
+        44px;
+
+      gap: 24px;
+    }
   }
 }
+
+// OUR CORE PRINCIPLES
 
 .core-principles {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
+
   width: 100%;
-  height: 804px;
+  min-height: 804px;
+  height: auto;
   padding: 24px 16px;
+
   background: #fff;
 
   &__heading {
@@ -506,6 +709,7 @@
     align-items: center;
     gap: 16px;
     width: 100%;
+    max-width: 1140px;
   }
 
   &__eyebrow {
@@ -518,19 +722,21 @@
 
   &__heading h2 {
     margin: 0;
+    color: #362b48;
     font-size: 32px;
     line-height: 40px;
     font-weight: 700;
     text-align: center;
-    color: #362b48;
   }
 
   &__list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+
     width: 100%;
     max-width: 1140px;
+    min-width: 0;
   }
 
   .principle-card {
@@ -538,42 +744,61 @@
     flex-direction: column;
     justify-content: center;
     gap: 8px;
+
     width: 100%;
-    height: 200px;
+    min-width: 0;
+    min-height: 200px;
+    height: auto;
     padding: 40px 24px;
+
     background: #fff;
     border: 1px solid #6d3df5;
     border-left-width: 5px;
     border-radius: 10px;
+
     box-shadow: 4px 4px 12px rgb(30 25 38 / 30%);
 
     h3 {
       margin: 0;
+      color: #1e1926;
       font-size: 18px;
       font-weight: 700;
       line-height: 28px;
-      color: #1e1926;
     }
 
     p {
       margin: 0;
+      color: #362b48;
       font-size: 16px;
       line-height: 24px;
-      color: #362b48;
     }
   }
 
+  // TABLET
+
   @media (min-width: 768px) and (max-width: 1279px) {
-    height: auto;
+    min-height: 420px;
+    padding: 48px 24px;
+    gap: 32px;
+
+    &__heading h2 {
+      font-size: 40px;
+      line-height: 48px;
+    }
 
     &__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
+  // DESKTOP
+
   @media (min-width: 1280px) {
-    height: 420px;
-    padding: 48px max(16px, calc((100% - 1140px) / 2));
+    min-height: 420px;
+    padding: 48px max(
+      16px,
+      calc((100% - 1140px) / 2)
+    );
     gap: 32px;
     background: #fdf7ff;
 
@@ -587,19 +812,25 @@
     }
 
     .principle-card {
-      width: 364px;
+      width: 100%;
+      min-height: 200px;
     }
   }
 }
+
+// TESTIMONIALS
 
 .testimonials {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
+
   width: 100%;
-  height: 1400px;
+  min-height: 1400px;
+  height: auto;
   padding: 24px 16px;
+
   background: #fff;
   color: #362b48;
 
@@ -608,25 +839,26 @@
     flex-direction: column;
     align-items: center;
     gap: 16px;
+
     width: 100%;
     max-width: 606px;
   }
 
   &__eyebrow {
     margin: 0;
+    color: #6d3df5;
     font-size: 18px;
     line-height: 28px;
     text-align: center;
-    color: #6d3df5;
   }
 
   &__heading h2 {
     margin: 0;
+    color: #362b48;
     font-size: 32px;
     line-height: 40px;
     font-weight: 700;
     text-align: center;
-    color: #362b48;
   }
 
   &__panel {
@@ -634,7 +866,11 @@
     flex-direction: column;
     align-items: center;
     gap: 24px;
+
     width: 100%;
+    max-width: 1140px;
+    min-width: 0;
+    height: auto;
   }
 
   &__list {
@@ -642,23 +878,31 @@
     flex-direction: column;
     align-items: center;
     gap: 32px;
+
     width: 100%;
+    min-width: 0;
   }
 
+  // REVIEW CARDS
+
   .testimonial-card {
-    width: 300px;
-    max-width: 100%;
-    height: 530px;
-    padding: 32px 24px;
     display: flex;
     flex-direction: column;
     gap: 24px;
+
+    width: 300px;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 530px;
+    height: auto;
+    padding: 32px 24px;
+
     background: #fff;
     border: 1px solid #6d3df5;
     border-radius: 10px;
+
     box-shadow: 4px 4px 12px rgb(30 25 38 / 30%);
 
-    
     &__header {
       display: flex;
       align-items: flex-start;
@@ -686,8 +930,9 @@
       margin: 0;
       color: #1e1926;
       font-size: 18px;
-      font-weight: 700;
       line-height: 28px;
+      font-weight: 700;
+      overflow-wrap: break-word;
     }
 
     &__byline p {
@@ -703,20 +948,25 @@
 
     blockquote p {
       margin: 0;
+      color: #362b48;
       font-size: 16px;
       line-height: 24px;
-      color: #362b48;
     }
   }
 
+  // MOBILE VISIBILITY
 
-  .testimonial-card--mobile-copy {
+  .testimonial-card:nth-child(n+2):not(
+    .testimonial-card--mobile-copy
+  ) {
     display: none;
   }
 
-  .testimonial-card:nth-child(n+2):not(.testimonial-card--mobile-copy) {
-    display: none;
+  .testimonial-card.testimonial-card--mobile-copy {
+    display: flex;
   }
+
+  // PAGINATION
 
   &__pagination {
     display: flex;
@@ -728,49 +978,80 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+
       width: 48px;
       height: 48px;
+
       border: 1px solid #b0a8ba;
       border-radius: 10px;
+
       background: #fff;
       color: #6d3df5;
+
       font-size: 16px;
       line-height: 24px;
+      cursor: pointer;
     }
 
-    button:first-child {
+    button:first-child,
+    button[aria-current="page"] {
       background: #6d3df5;
       color: #fff;
       border-color: #6d3df5;
     }
+
+    button:hover,
+    button:focus-visible {
+      border-color: #6d3df5;
+    }
   }
 
-  @media (min-width: 768px) {
-    height: auto;
+  // TABLET
+
+  @media (min-width: 768px) and (max-width: 1279px) {
+    min-height: 0;
+    padding: 48px 24px;
+    gap: 32px;
+
+    &__heading h2 {
+      font-size: 40px;
+      line-height: 48px;
+    }
 
     &__list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 24px;
     }
 
     .testimonial-card {
       width: 100%;
-      height: auto;
       min-height: 298px;
+      height: auto;
     }
 
-    .testimonial-card:nth-child(n+2):not(.testimonial-card--mobile-copy) {
+    .testimonial-card:nth-child(n+2):not(
+      .testimonial-card--mobile-copy
+    ) {
       display: flex;
     }
 
-    .testimonial-card--mobile-copy {
+    .testimonial-card.testimonial-card--mobile-copy {
       display: none;
     }
   }
 
+  // DESKTOP
+
   @media (min-width: 1280px) {
-    height: 1089px;
-    padding: 49px max(16px, calc((100% - 1140px) / 2)) 64px;
+    min-height: 1089px;
+    height: auto;
+    padding: 49px max(
+      16px,
+      calc((100% - 1140px) / 2)
+    ) 64px;
+
     gap: 32px;
     background: #fdf7ff;
 
@@ -780,30 +1061,37 @@
     }
 
     &__panel {
-      width: 1140px;
-      height: 804px;
+      width: 100%;
+      max-width: 1140px;
+      height: auto;
       gap: 32px;
       padding: 24px 0;
       border-radius: 20px;
     }
 
     &__list {
-      width: 1140px;
-      grid-template-columns: repeat(2, 558px);
-      grid-template-rows: 346px 298px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      align-items: stretch;
+      width: 100%;
+      max-width: 1140px;
       gap: 32px 24px;
     }
 
     .testimonial-card {
       position: relative;
       display: block;
-      width: 558px;
-      height: 298px;
-      min-height: 0;
+
+      width: 100%;
+      min-width: 0;
+      min-height: 298px;
+      height: auto;
+
       padding: 32px 24px 32px 129px;
 
       &:nth-child(-n+2) {
-        height: 346px;
+        min-height: 346px;
       }
 
       &__header {
@@ -811,7 +1099,7 @@
         min-height: 0;
         margin-bottom: 8px;
       }
-    
+
       &__avatar {
         position: absolute;
         left: 24px;
@@ -820,20 +1108,36 @@
         height: 80px;
       }
     }
-    .testimonial-card--mobile-copy {
-    display: none;
+
+    .testimonial-card:nth-child(n+2):not(
+      .testimonial-card--mobile-copy
+    ) {
+      display: block;
+    }
+
+    .testimonial-card.testimonial-card--mobile-copy {
+      display: none;
     }
   }
 }
+
+// LEARNING CTA
 
 .learning-cta {
   display: flex;
   justify-content: center;
   align-items: flex-start;
+
   width: 100%;
-  height: 377px;
+  min-height: 377px;
+  height: auto;
   padding: 49px 16px 64px;
-  background: linear-gradient(180deg, #6d3df5, #362b48);
+
+  background: linear-gradient(
+    180deg,
+    #6d3df5,
+    #362b48
+  );
 
   &__card {
     display: flex;
@@ -841,13 +1145,17 @@
     align-items: center;
     justify-content: flex-start;
     gap: 16px;
+
     width: 328px;
     max-width: 100%;
-    height: 264px;
+    min-height: 264px;
+    height: auto;
     padding: 24px;
+
     color: #fff;
     background: #362b48;
     border-radius: 20px;
+
     box-shadow: 9px 12px 17.6px rgb(30 25 38 / 50%);
     text-align: center;
   }
@@ -855,47 +1163,57 @@
   h2 {
     width: 100%;
     margin: 0;
+    color: #fff;
     font-size: 32px;
     line-height: 40px;
     font-weight: 700;
-    color: #fff;
   }
 
   p {
     margin: 0;
+    color: #fdf7ff;
     font-size: 18px;
     line-height: 28px;
-    color: #fdf7ff;
   }
 
   &__link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     width: 174px;
-    height: 48px;
+    max-width: 100%;
+    min-height: 48px;
     padding: 10px 20px;
-    border: 1px solid #fff;
-    border-radius: 10px;
+
     color: #6d3df5;
     background: #fff;
+    border: 1px solid #fff;
+    border-radius: 10px;
+
     font-size: 16px;
-    font-weight: 600;
     line-height: 24px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
 
     &:hover,
     &:focus-visible {
       color: #fff;
       background: #6d3df5;
+      border-color: #6d3df5;
     }
   }
 
+  // DESKTOP
+
   @media (min-width: 1280px) {
-    height: 381px;
+    min-height: 381px;
 
     &__card {
       width: 763px;
-      height: 268px;
+      min-height: 268px;
+      height: auto;
       padding: 48px 64px;
       gap: 24px;
     }
