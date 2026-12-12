@@ -1,44 +1,48 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <meta
     name="description"
     content="Browse practical IT courses by category, level, duration and price."
   >
-  <script type="module" src="/src/js/mobile-ui.js"></script>
+
   <title>IT School | Courses</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="/src/styles/main.scss">
 
   <link rel="stylesheet" href="/src/styles/main.scss">
+
+  <script type="module" src="/src/js/mobile-ui.js"></script>
+  <script type="module" src="/src/js/courses-catalog.js"></script>
 </head>
 
 <body>
   <%- include("src/partials/header.ejs") %>
 
   <main>
-    <section class="courses-hero" aria-labelledby="courses-title">
+    <section
+      class="courses-hero"
+      aria-labelledby="courses-title"
+    >
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
           <li>
             <a href="index.html">Home</a>
           </li>
-          <li aria-current="page">
-            Courses
-          </li>
+          <li aria-current="page">Courses</li>
         </ol>
       </nav>
 
-      <h1 id="courses-title">
-        All courses
-      </h1>
+      <h1 id="courses-title">All courses</h1>
 
       <p>
         Compare level, duration and price, then open a course
@@ -54,7 +58,6 @@
         Course catalog
       </h2>
 
-      
       <button
         class="courses-catalog__filters-button"
         type="button"
@@ -62,17 +65,26 @@
         aria-expanded="false"
       >
         <span>Filters</span>
-        <svg width="28" height="28" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor"
-            stroke-width="2.5" stroke-linecap="round"
-            aria-hidden="true">
+
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
           <path d="M3 5h18M6 12h12M9 19h6"/>
         </svg>
       </button>
 
-
-      
-      <aside class="filters" id="course-filters" aria-labelledby="filters-title">
+      <aside
+        class="filters"
+        id="course-filters"
+        aria-labelledby="filters-title"
+      >
         <div class="filters__header">
           <h3 id="filters-title">Filters</h3>
 
@@ -85,7 +97,10 @@
           </button>
         </div>
 
-        <form class="filters__form" id="course-filter-form">
+        <form
+          class="filters__form"
+          id="course-filter-form"
+        >
           <fieldset>
             <legend>Category</legend>
 
@@ -138,9 +153,9 @@
               <input
                 type="checkbox"
                 name="category"
-                value="software-development"
+                value="web-development"
               >
-              Software development
+              Web Development
             </label>
           </fieldset>
 
@@ -240,7 +255,10 @@
           </fieldset>
 
           <div class="filters__actions">
-            <button type="submit" class="filters__apply">
+            <button
+              type="submit"
+              class="filters__apply"
+            >
               Apply filters
             </button>
           </div>
@@ -249,251 +267,50 @@
 
       <div class="courses-list">
         <p class="courses-list__count">
-          6 courses
+          Loading courses...
         </p>
 
-        <div class="courses-list__grid">
-          <article class="course-card">
-            <p class="course-card__category">
-              DevOps
-            </p>
+        <div class="courses-list__toolbar">
+          <label for="course-search">
+            Search courses
+          </label>
 
-            <h3>
-              Introduction to Networking
-            </h3>
+          <input
+            id="course-search"
+            type="search"
+            placeholder="Search by course name"
+          >
 
-            <p>
-              Master networking basics: IP, DNS,
-              routing and troubleshooting.
-            </p>
+          <label for="course-sort">
+            Sort by
+          </label>
 
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Beginner</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>6 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$120</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
-
-          <article class="course-card">
-            <p class="course-card__category">
-              Backend
-            </p>
-
-            <h3>
-              Python for Backend
-            </h3>
-
-            <p>
-              Build and deploy a real REST API with
-              Django and PostgreSQL.
-            </p>
-
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Beginner</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>6 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$120</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
-
-          <article class="course-card">
-            <p class="course-card__category">
-              Frontend
-            </p>
-
-            <h3>
-              React &amp; TypeScript Essentials
-            </h3>
-
-            <p>
-              Create modern interfaces with React,
-              TypeScript and reusable components.
-            </p>
-
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Intermediate</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>7 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$135</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
-
-          <article class="course-card">
-            <p class="course-card__category">
-              Data Science
-            </p>
-
-            <h3>
-              Python for Data Analysis
-            </h3>
-
-            <p>
-              Analyze datasets using Python, Pandas
-              and data visualization tools.
-            </p>
-
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Beginner</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>6 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$125</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
-
-          <article class="course-card">
-            <p class="course-card__category">
-              QA
-            </p>
-
-            <h3>
-              Software Testing
-            </h3>
-
-            <p>
-              Learn test design, bug reporting and
-              essential manual QA techniques.
-            </p>
-
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Beginner</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>5 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$95</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
-
-          <article class="course-card">
-            <p class="course-card__category">
-              DevOps
-            </p>
-
-            <h3>
-              Docker &amp; CI/CD Foundations
-            </h3>
-
-            <p>
-              Containerize applications and
-              automate delivery with CI/CD pipeline.
-            </p>
-
-            <dl class="course-card__details">
-              <div>
-                <dt>Level</dt>
-                <dd>Advanced</dd>
-              </div>
-
-              <div>
-                <dt>Duration</dt>
-                <dd>8 weeks</dd>
-              </div>
-
-              <div>
-                <dt>Price</dt>
-                <dd>$160</dd>
-              </div>
-            </dl>
-
-            <a href="course-details.html">
-              See details
-            </a>
-          </article>
+          <select id="course-sort">
+            <option value="default">Default</option>
+            <option value="price-asc">
+              Price: low to high
+            </option>
+            <option value="price-desc">
+              Price: high to low
+            </option>
+            <option value="title">
+              Name: A to Z
+            </option>
+          </select>
         </div>
+
+        <p
+          id="courses-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div class="courses-list__grid"></div>
 
         <nav
           class="pagination"
           aria-label="Courses pagination"
-        >
-          <ol>
-            <li>
-              <a href="courses.html" aria-current="page">
-                1
-              </a>
-            </li>
-
-            <li>
-              <a href="courses.html">
-                2
-              </a>
-            </li>
-
-            <li>
-              <a href="courses.html">
-                3
-              </a>
-            </li>
-          </ol>
-        </nav>
+        ></nav>
       </div>
     </section>
   </main>

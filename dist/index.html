@@ -5,12 +5,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Practical IT courses in development, data, design and more.">
-  <title>IT School | Home</title>
+  <title>IT School | Home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/assets/main-DGKgEKV-.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-C41zShyi.css">
+  <script type="module" crossorigin src="/assets/home-D_1zgKvB.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/main-D9WUO6cB.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-DtdgEu0L.css">
 </head>
 <body>
   
@@ -29,7 +30,7 @@
     <nav class="site-header__nav" id="mobile-navigation" aria-label="Main navigation">
       <ul class="site-header__menu">
         <li class="site-header__menu-item">
-          <a href="index.html" aria-current="page">Home</a>
+          <a href="index.html">Home</a>
         </li>
         <li class="site-header__menu-item">
           <a href="courses.html">Courses</a>
@@ -37,7 +38,7 @@
       </ul>
     </nav>
 
-    <a class="site-header__enroll" href="enrollment.html">
+    <a class="site-header__enroll" href="courses.html#/list">
       Enroll now
     </a>
 
@@ -60,7 +61,7 @@
       <div class="hero__content">
         <h1 id="hero-title">Find the Right IT Course for Your Goals</h1>
         <p>Explore practical IT courses in development, data, design and more. Compare skills, levels and duration in one place.</p>
-        <a class="hero__link" href="courses.html">Browse courses</a>
+        <a class="hero__link" href="courses.html#/list">Browse courses</a>
       </div>
 
       <picture class="hero__media">
@@ -92,12 +93,12 @@
         </div>
 
         <div class="popular-courses__filters">
-          <button type="button">DevOps</button>
-          <button type="button">Backend</button>
-          <button type="button">Frontend</button>
-          <button type="button">Data Science</button>
-          <button class="popular-courses__qa" type="button">QA</button>
-          <a class="popular-courses__all-link" href="courses.html">All categories</a>
+          <a class="popular-courses__filter-link" href="courses.html#/list?category=devops">DevOps</a>
+          <a class="popular-courses__filter-link" href="courses.html#/list?category=backend">Backend</a>
+          <a class="popular-courses__filter-link" href="courses.html#/list?category=frontend">Frontend</a>
+          <a class="popular-courses__filter-link" href="courses.html#/list?category=data-science">Data Science</a>
+          <a class="popular-courses__filter-link popular-courses__qa" href="courses.html#/list?category=qa">QA</a>
+          <a class="popular-courses__all-link" href="courses.html#/list">All categories</a>
         </div>
       </div>
 
@@ -113,7 +114,7 @@
             <div><dt>Duration</dt><dd>6 weeks</dd></div>
             <div><dt>Price</dt><dd>$120</dd></div>
           </dl>
-          <a href="course-details.html">See details</a>
+          <a href="course-details.html#/item/1">See details</a>
         </article>
 
         <article class="course-card">
@@ -127,7 +128,7 @@
             <div><dt>Duration</dt><dd>6 weeks</dd></div>
             <div><dt>Price</dt><dd>$120</dd></div>
           </dl>
-          <a href="course-details.html">See details</a>
+          <a href="course-details.html#/item/2">See details</a>
         </article>
 
         <article class="course-card">
@@ -141,11 +142,11 @@
             <div><dt>Duration</dt><dd>7 weeks</dd></div>
             <div><dt>Price</dt><dd>$135</dd></div>
           </dl>
-          <a href="course-details.html">See details</a>
+          <a href="course-details.html#/item/3">See details</a>
         </article>
       </div>
 
-      <a class="popular-courses__more-link" href="courses.html">See more courses</a>
+      <a class="popular-courses__more-link" href="courses.html#/list">See more courses</a>
     </section>
 
     <section class="core-principles" aria-labelledby="core-principles-title">
@@ -180,7 +181,6 @@
         <div class="testimonials__list">
           <article class="testimonial-card">
             <header class="testimonial-card__header">
-              <span class="testimonial-card__avatar" aria-hidden="true"></span>
               <div class="testimonial-card__byline">
                 <h3>Polina Tereshchenko</h3>
                 <p>Junior Software Developer</p>
@@ -193,7 +193,6 @@
 
           <article class="testimonial-card">
             <header class="testimonial-card__header">
-              <span class="testimonial-card__avatar" aria-hidden="true"></span>
               <div class="testimonial-card__byline">
                 <h3>Pavlo Kulyk</h3>
                 <p>Data Analyst</p>
@@ -206,7 +205,6 @@
 
           <article class="testimonial-card">
             <header class="testimonial-card__header">
-              <span class="testimonial-card__avatar" aria-hidden="true"></span>
               <div class="testimonial-card__byline">
                 <h3>Anna Maltseva</h3>
                 <p>Middle QA Specialist</p>
@@ -219,7 +217,6 @@
 
           <article class="testimonial-card">
             <header class="testimonial-card__header">
-              <span class="testimonial-card__avatar" aria-hidden="true"></span>
               <div class="testimonial-card__byline">
                 <h3>Mychailo Palanyk</h3>
                 <p>Full-stack Developer</p>
@@ -229,26 +226,12 @@
               <p>Studying there was a fantastic career launchpad for me as a Fullstack Developer. I particularly appreciated the practical training format, the constant support from mentors and coordinators, and the wide range of real-world projects. Thanks to the knowledge I gained and the interview preparation, I received my dream job offer.</p>
             </blockquote>
           </article>
-
-          <article class="testimonial-card testimonial-card--mobile-copy" aria-hidden="true">
-            <header class="testimonial-card__header">
-              <span class="testimonial-card__avatar" aria-hidden="true"></span>
-              <div class="testimonial-card__byline">
-                <h3>Polina Tereshchenko</h3>
-                <p>Junior Software Developer</p>
-              </div>
-            </header>
-            <blockquote>
-              <p>Without exaggeration, this is the best IT school. It offers a solid knowledge base and a clear learning path — you gradually grow as a specialist, and you can really feel that progress. I’d especially like to highlight the employment support: you get answers to your questions, they’ll listen to you vent about going a week without a job offer, and they even provide practical advice on how to actually land one.</p>
-            </blockquote>
-          </article>
         </div>
 
-        <nav class="testimonials__pagination" aria-label="Testimonials pages">
-          <button type="button" aria-label="Testimonials page 1" aria-current="page">1</button>
-          <button type="button" aria-label="Testimonials page 2">2</button>
-          <button type="button" aria-label="Testimonials page 3">3</button>
-        </nav>
+        <nav
+          class="testimonials__pagination"
+          aria-label="Testimonials pages"
+        ></nav>
       </div>
     </section>
 
@@ -256,7 +239,7 @@
       <div class="learning-cta__card">
         <h2 id="learning-cta-title">Build practical IT skills with us</h2>
         <p>Start learning for your future now!</p>
-        <a class="learning-cta__link" href="courses.html">Browse courses</a>
+        <a class="learning-cta__link" href="courses.html#/list">Browse courses</a>
       </div>
     </section>
   </main>
@@ -287,11 +270,11 @@
           <li class="site-footer__desktop-only">
             <a href="index.html">Home</a>
           </li>
-          <li><a href="courses.html">Courses</a></li>
+          <li><a href="courses.html#/list">Courses</a></li>
           <li class="site-footer__mobile-only">
-            <a href="course-details.html#course-instructor-title">Instructors</a>
+            <a href="index.html#core-principles-title">Why learn with us</a>
           </li>
-          <li><a href="enrollment.html">Enrollment</a></li>
+          <li><a href="courses.html#/list">Choose a course</a></li>
         </ul>
       </nav>
 

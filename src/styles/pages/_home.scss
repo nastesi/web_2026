@@ -201,7 +201,6 @@
     width: 100%;
     max-width: 1140px;
 
-    button,
     a {
       display: inline-flex;
       align-items: center;
@@ -226,7 +225,7 @@
         color 0.2s ease;
     }
 
-    button {
+    a.popular-courses__filter-link {
       cursor: pointer;
 
       &:hover,
@@ -236,23 +235,23 @@
       }
     }
 
-    button:nth-child(1) {
+    a.popular-courses__filter-link:nth-child(1) {
       width: 94px;
     }
 
-    button:nth-child(2) {
+    a.popular-courses__filter-link:nth-child(2) {
       width: 101px;
     }
 
-    button:nth-child(3) {
+    a.popular-courses__filter-link:nth-child(3) {
       width: 104px;
     }
 
-    button:nth-child(4) {
+    a.popular-courses__filter-link:nth-child(4) {
       width: 132px;
     }
 
-    button:nth-child(5) {
+    a.popular-courses__filter-link:nth-child(5) {
       width: 59px;
     }
 
@@ -631,23 +630,23 @@
       max-width: 1140px;
       gap: 24px;
 
-      button:nth-child(1) {
+      a.popular-courses__filter-link:nth-child(1) {
         width: 90px;
       }
 
-      button:nth-child(2) {
+      a.popular-courses__filter-link:nth-child(2) {
         width: 100px;
       }
 
-      button:nth-child(3) {
+      a.popular-courses__filter-link:nth-child(3) {
         width: 97px;
       }
 
-      button:nth-child(4) {
+      a.popular-courses__filter-link:nth-child(4) {
         width: 128px;
       }
 
-      button:nth-child(5) {
+      a.popular-courses__filter-link:nth-child(5) {
         width: 55px;
       }
 
@@ -827,7 +826,7 @@
   gap: 24px;
 
   width: 100%;
-  min-height: 1400px;
+  min-height: 0;
   height: auto;
   padding: 24px 16px;
 
@@ -893,7 +892,7 @@
     width: 300px;
     max-width: 100%;
     min-width: 0;
-    min-height: 530px;
+    min-height: 0;
     height: auto;
     padding: 32px 24px;
 
@@ -906,17 +905,8 @@
     &__header {
       display: flex;
       align-items: flex-start;
-      gap: 24px;
-      min-height: 104px;
-    }
-
-    &__avatar {
-      display: block;
-      width: 70px;
-      height: 70px;
-      flex: 0 0 70px;
-      border-radius: 50%;
-      background: #b0a8ba;
+      gap: 0;
+      min-height: 0;
     }
 
     &__byline {
@@ -954,18 +944,6 @@
     }
   }
 
-  // MOBILE VISIBILITY
-
-  .testimonial-card:nth-child(n+2):not(
-    .testimonial-card--mobile-copy
-  ) {
-    display: none;
-  }
-
-  .testimonial-card.testimonial-card--mobile-copy {
-    display: flex;
-  }
-
   // PAGINATION
 
   &__pagination {
@@ -993,7 +971,6 @@
       cursor: pointer;
     }
 
-    button:first-child,
     button[aria-current="page"] {
       background: #6d3df5;
       color: #fff;
@@ -1004,6 +981,12 @@
     button:focus-visible {
       border-color: #6d3df5;
     }
+  }
+
+  // Mobile pages are controlled by testimonials.js.
+  .testimonial-card[hidden],
+  &__pagination[hidden] {
+    display: none !important;
   }
 
   // TABLET
@@ -1031,21 +1014,12 @@
       height: auto;
     }
 
-    .testimonial-card:nth-child(n+2):not(
-      .testimonial-card--mobile-copy
-    ) {
-      display: flex;
-    }
-
-    .testimonial-card.testimonial-card--mobile-copy {
-      display: none;
-    }
   }
 
   // DESKTOP
 
   @media (min-width: 1280px) {
-    min-height: 1089px;
+    min-height: 0;
     height: auto;
     padding: 49px max(
       16px,
@@ -1088,7 +1062,7 @@
       min-height: 298px;
       height: auto;
 
-      padding: 32px 24px 32px 129px;
+      padding: 32px 24px;
 
       &:nth-child(-n+2) {
         min-height: 346px;
@@ -1100,24 +1074,8 @@
         margin-bottom: 8px;
       }
 
-      &__avatar {
-        position: absolute;
-        left: 24px;
-        top: 32px;
-        width: 80px;
-        height: 80px;
-      }
     }
 
-    .testimonial-card:nth-child(n+2):not(
-      .testimonial-card--mobile-copy
-    ) {
-      display: block;
-    }
-
-    .testimonial-card.testimonial-card--mobile-copy {
-      display: none;
-    }
   }
 }
 

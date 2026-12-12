@@ -288,25 +288,6 @@
     white-space: nowrap;
   }
 
-
-  .course-card__details {
-    grid-template-columns:
-      minmax(0, 1.5fr)
-      minmax(0, 1fr)
-      minmax(0, 0.7fr);
-    column-gap: 12px;
-
-    div {
-      min-width: 0;
-    }
-
-    dd {
-      font-size: 14px;
-      white-space: nowrap;
-    }
-  }
-
-
   .course-card__details {
     grid-template-columns:
       minmax(0, 1.5fr)
@@ -498,6 +479,117 @@
     &__header h3 {
       font-size: 18px;
       line-height: 28px;
+    }
+  }
+}
+
+.courses-list__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  input,
+  select {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #b0a8ba;
+    border-radius: 10px;
+    background: #fff;
+    color: #362b48;
+    font: inherit;
+  }
+
+  input {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+
+  select {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+}
+
+#courses-status:not(:empty) {
+  margin: 24px 0;
+  padding: 24px;
+
+  color: v.$color-text-secondary;
+  background: v.$color-grey-100;
+  border: 1px solid v.$color-grey-200;
+  border-radius: v.$border-radius-md;
+
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+}
+
+.courses-list .pagination[hidden] {
+  display: none;
+}
+
+
+.courses-list .course-card {
+  position: relative;
+
+  > .course-card__category {
+    max-width: calc(100% - 76px);
+  }
+
+  > .course-card__like {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 1;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-width: 58px;
+    min-height: 36px;
+    padding: 6px 10px;
+
+    color: #6d3df5;
+    background: #fdf7ff;
+    border: 1px solid #b7a2d7;
+    border-radius: 10px;
+
+    font-family: v.$font-family-base;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+
+    cursor: pointer;
+
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+
+    .course-card__like-icon {
+      font-size: 20px;
+      line-height: 20px;
+    }
+
+    &[aria-pressed="true"] {
+      color: #fff;
+      background: #6d3df5;
+      border-color: #6d3df5;
+    }
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      border-color: #6d3df5;
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: progress;
     }
   }
 }

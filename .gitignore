@@ -1,2 +1,16 @@
-package-lock.json
+# Dependencies and generated assets
 node_modules/
+dist/
+.vite/
+coverage/
+
+# Local environment settings; keep a non-secret example in Git
+.env
+.env.*
+!.env.production.example
+
+# System and editor files
+.DS_Store
+Thumbs.db
+
+# Keep package-lock.json tracked for reproducible npm ci builds.

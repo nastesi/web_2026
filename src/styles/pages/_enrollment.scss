@@ -186,3 +186,36 @@
     cursor: pointer;
   }
 }
+
+.enrollment-form {
+  &__status {
+    &:empty {
+      display: none;
+    }
+
+    &:not(:empty) {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 16px;
+
+      color: #362b48;
+      background: #fdf7ff;
+      border: 1px solid #6d3df5;
+      border-radius: 10px;
+
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    &.is-error {
+      color: #9f2020;
+      background: #fff5f5;
+      border-color: #d64545;
+    }
+  }
+
+  button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

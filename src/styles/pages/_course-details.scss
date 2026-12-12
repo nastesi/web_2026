@@ -67,6 +67,7 @@
 
     &__header {
       grid-column: 1 / -1;
+      grid-row: 1;
     }
 
     .course-enrollment-card {
@@ -415,3 +416,33 @@
   }
 }
 
+.course-details [hidden] {
+  display: none !important;
+}
+
+.course-details__status {
+  &:empty {
+    display: none;
+  }
+
+  &:not(:empty) {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+
+    color: #362b48;
+    background: #fdf7ff;
+    border: 1px solid #b7a2d7;
+    border-radius: 10px;
+  }
+}
+
+.student-reviews__list > .student-reviews__empty {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 24px;
+
+  color: #362b48;
+  text-align: center;
+}

@@ -7,7 +7,8 @@
   <meta
     name="description"
     content="Enroll in the Python for Backend course at IT School."
-  >
+  >
+
   <title>IT School | Enrollment</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,9 +16,10 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-
-  <script type="module" crossorigin src="/assets/main-DGKgEKV-.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-C41zShyi.css">
+  <script type="module" crossorigin src="/assets/enrollment-BsiKsblq.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/main-D9WUO6cB.js">
+  <link rel="modulepreload" crossorigin href="/assets/item-service-CXXETcUd.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-DtdgEu0L.css">
 </head>
 
 <body>
@@ -37,7 +39,7 @@
     <nav class="site-header__nav" id="mobile-navigation" aria-label="Main navigation">
       <ul class="site-header__menu">
         <li class="site-header__menu-item">
-          <a href="index.html" aria-current="page">Home</a>
+          <a href="index.html">Home</a>
         </li>
         <li class="site-header__menu-item">
           <a href="courses.html">Courses</a>
@@ -45,7 +47,7 @@
       </ul>
     </nav>
 
-    <a class="site-header__enroll" href="enrollment.html">
+    <a class="site-header__enroll" href="courses.html#/list">
       Enroll now
     </a>
 
@@ -72,7 +74,7 @@
           </li>
 
           <li>
-            <a href="courses.html">Courses</a>
+            <a href="courses.html#/list">Courses</a>
           </li>
 
           <li>
@@ -92,8 +94,8 @@
       </h1>
 
       <p>
-        Fill in your details and choose how to pay.
-        You will get a confirmation by email.
+        Fill in your details and select a payment plan.
+        This is a demo form; no payment is collected and no email is sent.
       </p>
     </header>
 
@@ -122,6 +124,9 @@
               autocomplete="name"
               placeholder="Input"
               required
+              minlength="2"
+              maxlength="80"
+              pattern=".*\S.*\S.*"
             >
           </div>
 
@@ -137,6 +142,7 @@
               autocomplete="email"
               placeholder="Input"
               required
+              maxlength="120"
             >
           </div>
 
@@ -152,6 +158,8 @@
               autocomplete="tel"
               placeholder="Input"
               required
+              pattern="[+]?[0-9]{9,15}"
+              maxlength="16"
             >
           </div>
 
@@ -182,6 +190,24 @@
               </option>
             </select>
           </div>
+
+          <div class="form-field">
+            <label for="years-experience">
+              Years of experience
+            </label>
+
+            <input
+              id="years-experience"
+              name="yearsExperience"
+              type="number"
+              min="0"
+              max="50"
+              step="1"
+              value="0"
+              required
+            >
+          </div>
+
         </fieldset>
 
         <fieldset class="payment">
@@ -346,11 +372,11 @@
           <li class="site-footer__desktop-only">
             <a href="index.html">Home</a>
           </li>
-          <li><a href="courses.html">Courses</a></li>
+          <li><a href="courses.html#/list">Courses</a></li>
           <li class="site-footer__mobile-only">
-            <a href="course-details.html#course-instructor-title">Instructors</a>
+            <a href="index.html#core-principles-title">Why learn with us</a>
           </li>
-          <li><a href="enrollment.html">Enrollment</a></li>
+          <li><a href="courses.html#/list">Choose a course</a></li>
         </ul>
       </nav>
 

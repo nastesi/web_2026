@@ -1,287 +1,951 @@
 {
-  "test_items": [
-    {
-      "id": 1,
-      "title": "TestTitle1",
-      "category": "Test category",
-      "price": 1000
-    },
-    {
-      "id": 2,
-      "title": "TestTitle2",
-      "category": "Test category",
-      "price": 2000
-    },
-    {
-      "id": 3,
-      "title": "TestTitle3",
-      "category": "Test category",
-      "price": 3000
-    },
-    {
-      "id": 4,
-      "title": "TestTitle4",
-      "category": "Test category",
-      "price": 4000
-    },
-    {
-      "id": 5,
-      "title": "TestTitle5",
-      "category": "Test category",
-      "price": 5000
-    },
-    {
-      "id": 6,
-      "title": "TestTitle6",
-      "category": "Test category",
-      "price": 6000
-    },
-    {
-      "id": 7,
-      "title": "TestTitle7",
-      "category": "Test category",
-      "price": 7000
-    },
-    {
-      "id": 8,
-      "title": "TestTitle8",
-      "category": "Test category",
-      "price": 8000
-    }
-  ],
-  "t1_assets": [
-    {
-      "id": 1,
-      "symbol": "BTC",
-      "name": "Bitcoin",
-      "price": 64000,
-      "change24h": -0.8,
-      "marketCap": 1250000000000,
-      "featured": true
-    },
-    {
-      "id": 2,
-      "symbol": "ETH",
-      "name": "Ethereum",
-      "price": 3200,
-      "change24h": 1.2,
-      "marketCap": 400000000000,
-      "featured": false
-    }
-  ],
-  "t1_transactions": [
-    {
-      "id": 1,
-      "assetId": 1,
-      "type": "buy",
-      "qty": 0.01,
-      "price": 63000,
-      "date": "2025-08-15"
-    },
-    {
-      "id": 2,
-      "assetId": 2,
-      "type": "sell",
-      "qty": 0.5,
-      "price": 3100,
-      "date": "2025-08-20"
-    }
-  ],
-  "t1_watchlist": [
-    {
-      "id": 1,
-      "assetId": 1,
-      "userId": 1
-    },
-    {
-      "id": 2,
-      "assetId": 2,
-      "userId": 1
-    }
-  ],
-  "t2_prompts": [
-    {
-      "id": 1,
-      "title": "SEO Blog Writer",
-      "price": 9,
-      "rating": 4.7,
-      "tags": [
-        "seo",
-        "blog"
-      ],
-      "authorId": 1,
-      "createdAt": "2025-07-10"
-    },
-    {
-      "id": 2,
-      "title": "Code Review Helper",
-      "price": 12,
-      "rating": 4.5,
-      "tags": [
-        "code",
-        "review"
-      ],
-      "authorId": 2,
-      "createdAt": "2025-07-20"
-    }
-  ],
-  "t2_authors": [
-    {
-      "id": 1,
-      "name": "Alice",
-      "avatar": "alice.png"
-    },
-    {
-      "id": 2,
-      "name": "Bob",
-      "avatar": "bob.png"
-    }
-  ],
-  "t2_orders": [
-    {
-      "id": 1,
-      "userId": 1,
-      "promptIds": [
-        1
-      ],
-      "total": 9,
-      "date": "2025-08-01"
-    }
-  ],
-  "t2_reviews": [
-    {
-      "id": 1,
-      "promptId": 1,
-      "userId": 1,
-      "text": "Great!",
-      "rating": 5,
-      "date": "2025-08-02"
-    }
-  ],
-  "t3_projects": [
-    {
-      "id": 1,
-      "name": "Acme Website",
-      "clientId": 1,
-      "active": true
-    },
-    {
-      "id": 2,
-      "name": "Mobile App",
-      "clientId": 2,
-      "active": true
-    }
-  ],
-  "t3_timeEntries": [
-    {
-      "id": 1,
-      "projectId": 1,
-      "userId": 1,
-      "minutes": 90,
-      "note": "Landing page",
-      "date": "2025-08-21"
-    },
-    {
-      "id": 2,
-      "projectId": 2,
-      "userId": 1,
-      "minutes": 60,
-      "note": "Auth flow",
-      "date": "2025-08-22"
-    }
-  ],
-  "t3_clients": [
-    {
-      "id": 1,
-      "name": "Acme Inc."
-    },
-    {
-      "id": 2,
-      "name": "Globex"
-    }
-  ],
-  "t3_users": [
-    {
-      "id": 1,
-      "name": "Jane Doe",
-      "email": "jane@example.com"
-    }
-  ],
-  "t4_services": [
-    {
-      "id": 1,
-      "title": "Architecture Review",
-      "price": 1999
-    },
-    {
-      "id": 2,
-      "title": "Cloud Migration",
-      "price": 4999
-    }
-  ],
-  "t4_cases": [
-    {
-      "id": 1,
-      "serviceId": 1,
-      "title": "Monolith to Microservices",
-      "industry": "FinTech",
-      "rating": 4.8
-    },
-    {
-      "id": 2,
-      "serviceId": 2,
-      "title": "On-prem to AWS",
-      "industry": "E-commerce",
-      "rating": 4.6
-    }
-  ],
-  "t4_team": [
-    {
-      "id": 1,
-      "name": "Consultant A",
-      "role": "Solutions Architect"
-    },
-    {
-      "id": 2,
-      "name": "Consultant B",
-      "role": "Cloud Engineer"
-    }
-  ],
-  "t4_contacts": [
-    {
-      "id": 1,
-      "name": "Victor",
-      "email": "victor@example.com",
-      "message": "Need help",
-      "date": "2025-08-28"
-    }
-  ],
   "t5_courses": [
     {
       "id": 1,
-      "title": "JS for Beginners",
-      "categoryId": 1,
+      "title": "Introduction to Networking",
+      "description": "Master networking basics: IP, DNS, routing and troubleshooting.",
+      "categoryId": 3,
+      "level": "Beginner",
+      "durationWeeks": 6,
+      "price": 120,
+      "rating": 0,
+      "likes": 0,
       "instructorId": 1,
-      "rating": 4.6,
-      "price": 29
+      "outcomes": [
+        "Understand IP addressing and subnetting",
+        "Configure basic network services",
+        "Use DNS, DHCP and routing",
+        "Troubleshoot network connectivity"
+      ],
+      "audience": [
+        "Beginners interested in IT infrastructure",
+        "Students preparing for a networking career"
+      ],
+      "prerequisites": [
+        "Basic computer skills",
+        "No previous networking experience required"
+      ],
+      "modules": [
+        {
+          "title": "Network fundamentals",
+          "duration": "12 hours",
+          "topics": [
+            "OSI and TCP/IP models",
+            "IP addresses and subnetting"
+          ]
+        },
+        {
+          "title": "Network services",
+          "duration": "14 hours",
+          "topics": [
+            "DNS and DHCP",
+            "Switching and routing"
+          ]
+        },
+        {
+          "title": "Network troubleshooting",
+          "duration": "12 hours",
+          "topics": [
+            "Diagnostic tools",
+            "Connectivity troubleshooting"
+          ]
+        }
+      ],
+      "startDate": "2027-01-18",
+      "seatsLeft": 12
     },
     {
       "id": 2,
-      "title": "CSS Mastery",
-      "categoryId": 1,
+      "title": "Python for Backend",
+      "description": "Build and deploy a real REST API with Django and PostgreSQL.",
+      "categoryId": 4,
+      "level": "Beginner",
+      "durationWeeks": 6,
+      "price": 120,
+      "rating": 0,
+      "likes": 0,
       "instructorId": 2,
-      "rating": 4.8,
-      "price": 19
+      "outcomes": [
+        "Design and build a REST API with Django REST Framework",
+        "Add authentication, permissions and validation",
+        "Containerize applications with Docker",
+        "Model data and write efficient queries in PostgreSQL",
+        "Write automated tests for API endpoints",
+        "Deploy an application with a basic CI pipeline"
+      ],
+      "audience": [
+        "Python beginners moving into backend development",
+        "Frontend developers learning server-side development",
+        "Students building portfolio projects"
+      ],
+      "prerequisites": [
+        "Python variables, functions and loops",
+        "Basic command line and Git",
+        "A laptop with Python 3.11 or newer"
+      ],
+      "modules": [
+        {
+          "title": "Python and Django basics",
+          "duration": "10 hours",
+          "topics": [
+            "Project structure, settings and routing",
+            "Models, migrations and the admin",
+            "Views, templates and forms"
+          ]
+        },
+        {
+          "title": "Databases and queries",
+          "duration": "11 hours",
+          "topics": [
+            "PostgreSQL fundamentals",
+            "Django ORM and efficient queries"
+          ]
+        },
+        {
+          "title": "Building the REST API",
+          "duration": "12 hours",
+          "topics": [
+            "Serializers and endpoints",
+            "Authentication and permissions"
+          ]
+        },
+        {
+          "title": "Testing and quality",
+          "duration": "10 hours",
+          "topics": [
+            "Automated API testing",
+            "Code quality and validation"
+          ]
+        },
+        {
+          "title": "Deployment and final project",
+          "duration": "13 hours",
+          "topics": [
+            "Docker containerization",
+            "CI/CD pipeline and deployment"
+          ]
+        }
+      ],
+      "startDate": "2027-02-01",
+      "seatsLeft": 8
+    },
+    {
+      "id": 3,
+      "title": "React & TypeScript Essentials",
+      "description": "Create modern interfaces with React, TypeScript and reusable components.",
+      "categoryId": 5,
+      "level": "Intermediate",
+      "durationWeeks": 7,
+      "price": 135,
+      "rating": 0,
+      "likes": 0,
+      "instructorId": 1,
+      "outcomes": [
+        "Create reusable React components",
+        "Manage application state using React hooks",
+        "Use TypeScript in React applications",
+        "Build interactive forms and interfaces",
+        "Connect frontend applications to REST APIs"
+      ],
+      "audience": [
+        "Developers with basic JavaScript experience",
+        "Students interested in modern frontend development",
+        "Web developers improving their React skills"
+      ],
+      "prerequisites": [
+        "HTML and CSS fundamentals",
+        "JavaScript and ES modules",
+        "Basic knowledge of npm and Git"
+      ],
+      "modules": [
+        {
+          "title": "React fundamentals",
+          "duration": "16 hours",
+          "topics": [
+            "Components and JSX",
+            "Props and state",
+            "React hooks"
+          ]
+        },
+        {
+          "title": "React with TypeScript",
+          "duration": "18 hours",
+          "topics": [
+            "Typing components",
+            "Interfaces and generics",
+            "Type-safe event handling"
+          ]
+        },
+        {
+          "title": "Building a complete application",
+          "duration": "18 hours",
+          "topics": [
+            "Forms and routing",
+            "REST API integration",
+            "Application structure"
+          ]
+        }
+      ],
+      "startDate": "2027-02-08",
+      "seatsLeft": 10
+    },
+    {
+      "id": 4,
+      "title": "Python for Data Analysis",
+      "description": "Analyze datasets using Python, Pandas and data visualization tools.",
+      "categoryId": 2,
+      "level": "Beginner",
+      "durationWeeks": 6,
+      "price": 125,
+      "rating": 0,
+      "likes": 0,
+      "instructorId": 2,
+      "outcomes": [
+        "Process datasets using Pandas",
+        "Clean and transform raw data",
+        "Perform exploratory data analysis",
+        "Create informative data visualizations",
+        "Present findings from real datasets"
+      ],
+      "audience": [
+        "Beginners interested in data analytics",
+        "Students developing practical Python skills",
+        "Professionals working with structured data"
+      ],
+      "prerequisites": [
+        "Basic Python syntax",
+        "Basic mathematical knowledge",
+        "A computer with Python installed"
+      ],
+      "modules": [
+        {
+          "title": "Python data tools",
+          "duration": "12 hours",
+          "topics": [
+            "NumPy fundamentals",
+            "Pandas DataFrames"
+          ]
+        },
+        {
+          "title": "Data cleaning and exploration",
+          "duration": "16 hours",
+          "topics": [
+            "Handling missing values",
+            "Grouping and aggregation",
+            "Exploratory analysis"
+          ]
+        },
+        {
+          "title": "Visualization and final project",
+          "duration": "16 hours",
+          "topics": [
+            "Matplotlib",
+            "Data visualization",
+            "Final analytical project"
+          ]
+        }
+      ],
+      "startDate": "2027-02-15",
+      "seatsLeft": 9
+    },
+    {
+      "id": 5,
+      "title": "Software Testing",
+      "description": "Learn test design, bug reporting and essential manual QA techniques.",
+      "categoryId": 6,
+      "level": "Beginner",
+      "durationWeeks": 5,
+      "price": 95,
+      "rating": 0,
+      "likes": 0,
+      "instructorId": 1,
+      "outcomes": [
+        "Understand software testing principles",
+        "Design and execute manual test cases",
+        "Identify and report software defects",
+        "Apply common test design techniques",
+        "Perform regression testing"
+      ],
+      "audience": [
+        "Beginners interested in quality assurance",
+        "Students preparing for junior QA positions",
+        "People exploring software testing careers"
+      ],
+      "prerequisites": [
+        "Basic computer literacy",
+        "Interest in software quality",
+        "No previous testing experience required"
+      ],
+      "modules": [
+        {
+          "title": "Software testing basics",
+          "duration": "10 hours",
+          "topics": [
+            "Testing principles",
+            "Testing levels and types"
+          ]
+        },
+        {
+          "title": "Test design and bug reporting",
+          "duration": "14 hours",
+          "topics": [
+            "Test cases and checklists",
+            "Defect reports",
+            "Test design techniques"
+          ]
+        },
+        {
+          "title": "Practical QA project",
+          "duration": "12 hours",
+          "topics": [
+            "Regression testing",
+            "Test documentation",
+            "Final QA project"
+          ]
+        }
+      ],
+      "startDate": "2027-03-01",
+      "seatsLeft": 15
+    },
+    {
+      "id": 6,
+      "title": "Docker & CI/CD Foundations",
+      "description": "Containerize applications and automate delivery with CI/CD pipelines.",
+      "categoryId": 3,
+      "level": "Advanced",
+      "durationWeeks": 8,
+      "price": 160,
+      "rating": 0,
+      "likes": 0,
+      "instructorId": 2,
+      "outcomes": [
+        "Build and run Docker containers",
+        "Write Dockerfiles for applications",
+        "Configure multi-container applications with Docker Compose",
+        "Create automated CI/CD pipelines",
+        "Understand deployment workflows and environments"
+      ],
+      "audience": [
+        "Developers interested in DevOps",
+        "Students learning containerization",
+        "Software engineers improving delivery workflows"
+      ],
+      "prerequisites": [
+        "Basic command-line experience",
+        "Fundamental programming knowledge",
+        "Basic Git skills",
+        "General understanding of web applications"
+      ],
+      "modules": [
+        {
+          "title": "Docker fundamentals",
+          "duration": "18 hours",
+          "topics": [
+            "Images and containers",
+            "Writing Dockerfiles",
+            "Container lifecycle"
+          ]
+        },
+        {
+          "title": "Docker Compose and services",
+          "duration": "16 hours",
+          "topics": [
+            "Multi-container applications",
+            "Networks and volumes",
+            "Service configuration"
+          ]
+        },
+        {
+          "title": "CI/CD and deployment",
+          "duration": "20 hours",
+          "topics": [
+            "Automated build pipelines",
+            "Testing and delivery",
+            "Deployment workflows"
+          ]
+        }
+      ],
+      "startDate": "2027-03-08",
+      "seatsLeft": 8
+    },
+    {
+      "id": 7,
+      "title": "HTML & CSS Modern Layouts",
+      "description": "Build responsive websites using semantic HTML, Flexbox and CSS Grid.",
+      "categoryId": 1,
+      "level": "Beginner",
+      "durationWeeks": 4,
+      "price": 85,
+      "instructorId": 1,
+      "startDate": "2027-01-25",
+      "seatsLeft": 14,
+      "outcomes": [
+        "Write semantic HTML",
+        "Create responsive layouts with CSS Grid",
+        "Use Flexbox and media queries"
+      ],
+      "audience": [
+        "Beginners interested in web development",
+        "Students learning frontend fundamentals"
+      ],
+      "prerequisites": [
+        "Basic computer skills",
+        "No programming experience required"
+      ],
+      "modules": [
+        {
+          "title": "HTML fundamentals",
+          "duration": "12 hours",
+          "topics": [
+            "Semantic HTML",
+            "Forms and accessibility"
+          ]
+        },
+        {
+          "title": "Responsive CSS",
+          "duration": "20 hours",
+          "topics": [
+            "Flexbox",
+            "CSS Grid",
+            "Media queries"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
+    },
+    {
+      "id": 8,
+      "title": "JavaScript Fundamentals",
+      "description": "Learn JavaScript, DOM manipulation, events and asynchronous programming.",
+      "categoryId": 1,
+      "level": "Beginner",
+      "durationWeeks": 6,
+      "price": 110,
+      "instructorId": 1,
+      "startDate": "2027-02-02",
+      "seatsLeft": 12,
+      "outcomes": [
+        "Write JavaScript functions",
+        "Manipulate DOM elements",
+        "Handle events and asynchronous operations"
+      ],
+      "audience": [
+        "Beginning frontend developers",
+        "Students learning web programming"
+      ],
+      "prerequisites": [
+        "Basic HTML and CSS",
+        "A code editor installed"
+      ],
+      "modules": [
+        {
+          "title": "JavaScript basics",
+          "duration": "18 hours",
+          "topics": [
+            "Variables and functions",
+            "Arrays and objects"
+          ]
+        },
+        {
+          "title": "DOM and events",
+          "duration": "16 hours",
+          "topics": [
+            "DOM manipulation",
+            "Event listeners"
+          ]
+        },
+        {
+          "title": "Asynchronous JavaScript",
+          "duration": "12 hours",
+          "topics": [
+            "Promises",
+            "Fetch API"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
+    },
+    {
+      "id": 9,
+      "title": "Advanced React Architecture",
+      "description": "Structure large React applications with reusable patterns and state management.",
+      "categoryId": 5,
+      "level": "Advanced",
+      "durationWeeks": 9,
+      "price": 180,
+      "instructorId": 1,
+      "startDate": "2027-02-10",
+      "seatsLeft": 8,
+      "outcomes": [
+        "Structure complex React applications",
+        "Manage shared application state",
+        "Optimize component performance"
+      ],
+      "audience": [
+        "Experienced frontend developers",
+        "Developers already familiar with React"
+      ],
+      "prerequisites": [
+        "React fundamentals",
+        "JavaScript and TypeScript experience"
+      ],
+      "modules": [
+        {
+          "title": "Application architecture",
+          "duration": "24 hours",
+          "topics": [
+            "Component patterns",
+            "Project structure"
+          ]
+        },
+        {
+          "title": "State and performance",
+          "duration": "28 hours",
+          "topics": [
+            "Shared state",
+            "Rendering optimization"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
+    },
+    {
+      "id": 10,
+      "title": "Node.js API Development",
+      "description": "Build backend REST APIs with Node.js, Express and database integration.",
+      "categoryId": 4,
+      "level": "Intermediate",
+      "durationWeeks": 8,
+      "price": 145,
+      "instructorId": 1,
+      "startDate": "2027-02-12",
+      "seatsLeft": 11,
+      "outcomes": [
+        "Develop REST API endpoints",
+        "Connect applications to databases",
+        "Implement validation and error handling"
+      ],
+      "audience": [
+        "JavaScript developers learning backend",
+        "Students building full-stack applications"
+      ],
+      "prerequisites": [
+        "JavaScript fundamentals",
+        "Basic HTTP knowledge"
+      ],
+      "modules": [
+        {
+          "title": "Node.js and Express",
+          "duration": "22 hours",
+          "topics": [
+            "Express routing",
+            "Middleware"
+          ]
+        },
+        {
+          "title": "Building production APIs",
+          "duration": "26 hours",
+          "topics": [
+            "Database integration",
+            "Validation and testing"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
+    },
+    {
+      "id": 11,
+      "title": "SQL & PostgreSQL Essentials",
+      "description": "Learn relational database design, SQL queries and PostgreSQL fundamentals.",
+      "categoryId": 4,
+      "level": "Beginner",
+      "durationWeeks": 6,
+      "price": 115,
+      "instructorId": 2,
+      "startDate": "2027-02-16",
+      "seatsLeft": 13,
+      "outcomes": [
+        "Design relational tables",
+        "Write SQL joins and aggregations",
+        "Understand indexes and transactions"
+      ],
+      "audience": [
+        "Beginning backend developers",
+        "Students interested in databases"
+      ],
+      "prerequisites": [
+        "Basic computer literacy",
+        "No previous SQL experience required"
+      ],
+      "modules": [
+        {
+          "title": "Relational databases",
+          "duration": "16 hours",
+          "topics": [
+            "Tables and keys",
+            "Database relationships"
+          ]
+        },
+        {
+          "title": "SQL queries",
+          "duration": "18 hours",
+          "topics": [
+            "Joins",
+            "Grouping and aggregation"
+          ]
+        },
+        {
+          "title": "PostgreSQL fundamentals",
+          "duration": "12 hours",
+          "topics": [
+            "Indexes",
+            "Transactions"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
+    },
+    {
+      "id": 12,
+      "title": "Machine Learning with Python",
+      "description": "Train and evaluate machine learning models using Python and scikit-learn.",
+      "categoryId": 2,
+      "level": "Intermediate",
+      "durationWeeks": 10,
+      "price": 210,
+      "instructorId": 2,
+      "startDate": "2027-02-20",
+      "seatsLeft": 9,
+      "outcomes": [
+        "Prepare data for machine learning",
+        "Train supervised learning models",
+        "Evaluate model performance"
+      ],
+      "audience": [
+        "Python developers interested in ML",
+        "Students exploring data science"
+      ],
+      "prerequisites": [
+        "Python basics",
+        "Basic statistics and linear algebra"
+      ],
+      "modules": [
+        {
+          "title": "Data preparation",
+          "duration": "24 hours",
+          "topics": [
+            "Feature engineering",
+            "Data preprocessing"
+          ]
+        },
+        {
+          "title": "Machine learning models",
+          "duration": "30 hours",
+          "topics": [
+            "Classification",
+            "Regression"
+          ]
+        },
+        {
+          "title": "Model evaluation",
+          "duration": "16 hours",
+          "topics": [
+            "Cross-validation",
+            "Performance metrics"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
+    },
+    {
+      "id": 13,
+      "title": "Data Visualization & Dashboards",
+      "description": "Create analytical reports and interactive dashboards from real datasets.",
+      "categoryId": 2,
+      "level": "Intermediate",
+      "durationWeeks": 6,
+      "price": 140,
+      "instructorId": 2,
+      "startDate": "2027-02-24",
+      "seatsLeft": 10,
+      "outcomes": [
+        "Choose appropriate chart types",
+        "Create data visualizations",
+        "Build clear analytical dashboards"
+      ],
+      "audience": [
+        "Beginning data analysts",
+        "Students interested in business intelligence"
+      ],
+      "prerequisites": [
+        "Basic Python or spreadsheet skills",
+        "Understanding of tables and datasets"
+      ],
+      "modules": [
+        {
+          "title": "Visualization principles",
+          "duration": "18 hours",
+          "topics": [
+            "Chart selection",
+            "Visual storytelling"
+          ]
+        },
+        {
+          "title": "Practical dashboards",
+          "duration": "22 hours",
+          "topics": [
+            "Dashboard design",
+            "Data presentation"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
+    },
+    {
+      "id": 14,
+      "title": "Linux Administration Essentials",
+      "description": "Learn Linux commands, file permissions, processes and system administration.",
+      "categoryId": 3,
+      "level": "Beginner",
+      "durationWeeks": 5,
+      "price": 100,
+      "instructorId": 2,
+      "startDate": "2027-03-03",
+      "seatsLeft": 15,
+      "outcomes": [
+        "Navigate the Linux terminal",
+        "Manage users and permissions",
+        "Monitor system processes"
+      ],
+      "audience": [
+        "Beginning system administrators",
+        "Developers learning Linux"
+      ],
+      "prerequisites": [
+        "Basic computer skills",
+        "No previous Linux experience required"
+      ],
+      "modules": [
+        {
+          "title": "Linux command line",
+          "duration": "16 hours",
+          "topics": [
+            "Shell commands",
+            "File system"
+          ]
+        },
+        {
+          "title": "System administration",
+          "duration": "20 hours",
+          "topics": [
+            "Permissions",
+            "Processes and services"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
+    },
+    {
+      "id": 15,
+      "title": "Kubernetes for Developers",
+      "description": "Deploy and manage containerized applications using Kubernetes.",
+      "categoryId": 3,
+      "level": "Advanced",
+      "durationWeeks": 9,
+      "price": 220,
+      "instructorId": 2,
+      "startDate": "2027-03-10",
+      "seatsLeft": 8,
+      "outcomes": [
+        "Understand Kubernetes architecture",
+        "Deploy applications using manifests",
+        "Configure services and scaling"
+      ],
+      "audience": [
+        "Developers familiar with containers",
+        "DevOps engineers developing Kubernetes skills"
+      ],
+      "prerequisites": [
+        "Docker experience",
+        "Basic networking and Linux knowledge"
+      ],
+      "modules": [
+        {
+          "title": "Kubernetes architecture",
+          "duration": "22 hours",
+          "topics": [
+            "Pods and nodes",
+            "Cluster architecture"
+          ]
+        },
+        {
+          "title": "Application deployment",
+          "duration": "28 hours",
+          "topics": [
+            "Deployments",
+            "Services and scaling"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
+    },
+    {
+      "id": 16,
+      "title": "Automated Testing with JavaScript",
+      "description": "Write automated UI tests and understand modern testing workflows.",
+      "categoryId": 6,
+      "level": "Intermediate",
+      "durationWeeks": 7,
+      "price": 150,
+      "instructorId": 1,
+      "startDate": "2027-03-15",
+      "seatsLeft": 12,
+      "outcomes": [
+        "Write automated browser tests",
+        "Use assertions and test fixtures",
+        "Organize repeatable test suites"
+      ],
+      "audience": [
+        "Manual testers learning automation",
+        "JavaScript developers interested in QA"
+      ],
+      "prerequisites": [
+        "JavaScript basics",
+        "Understanding of software testing"
+      ],
+      "modules": [
+        {
+          "title": "Automation fundamentals",
+          "duration": "18 hours",
+          "topics": [
+            "Test frameworks",
+            "Assertions"
+          ]
+        },
+        {
+          "title": "UI testing project",
+          "duration": "26 hours",
+          "topics": [
+            "Browser automation",
+            "Test organization"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
+    },
+    {
+      "id": 17,
+      "title": "API Testing with Postman",
+      "description": "Test REST APIs, write assertions and organize API test collections.",
+      "categoryId": 6,
+      "level": "Beginner",
+      "durationWeeks": 4,
+      "price": 90,
+      "instructorId": 1,
+      "startDate": "2027-03-20",
+      "seatsLeft": 15,
+      "outcomes": [
+        "Send and inspect HTTP requests",
+        "Write API test assertions",
+        "Organize collections and environments"
+      ],
+      "audience": [
+        "Beginning QA engineers",
+        "Developers interested in API testing"
+      ],
+      "prerequisites": [
+        "Basic web knowledge",
+        "No previous Postman experience required"
+      ],
+      "modules": [
+        {
+          "title": "REST API fundamentals",
+          "duration": "12 hours",
+          "topics": [
+            "HTTP methods",
+            "Responses and status codes"
+          ]
+        },
+        {
+          "title": "Postman testing",
+          "duration": "16 hours",
+          "topics": [
+            "Collections",
+            "Assertions and environments"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
+    },
+    {
+      "id": 18,
+      "title": "Git & GitHub Workflows",
+      "description": "Master version control, branches, pull requests and team collaboration.",
+      "categoryId": 1,
+      "level": "Beginner",
+      "durationWeeks": 4,
+      "price": 80,
+      "instructorId": 1,
+      "startDate": "2027-03-25",
+      "seatsLeft": 18,
+      "outcomes": [
+        "Work with Git repositories",
+        "Create and merge branches",
+        "Collaborate using pull requests"
+      ],
+      "audience": [
+        "Beginning software developers",
+        "Students working on team projects"
+      ],
+      "prerequisites": [
+        "Basic command-line skills",
+        "No previous Git experience required"
+      ],
+      "modules": [
+        {
+          "title": "Git fundamentals",
+          "duration": "12 hours",
+          "topics": [
+            "Commits and history",
+            "Branching"
+          ]
+        },
+        {
+          "title": "GitHub collaboration",
+          "duration": "16 hours",
+          "topics": [
+            "Pull requests",
+            "Conflict resolution"
+          ]
+        }
+      ],
+      "rating": 0,
+      "likes": 0
     }
   ],
   "t5_instructors": [
     {
       "id": 1,
-      "name": "John Smith"
+      "name": "John Smith",
+      "title": "Software development instructor",
+      "bio": "Teaches programming fundamentals, frontend development and practical software engineering."
     },
     {
       "id": 2,
-      "name": "Mary Johnson"
+      "name": "Mary Johnson",
+      "title": "Backend and DevOps instructor",
+      "bio": "Teaches backend development, Python, containerization and practical deployment workflows."
     }
   ],
   "t5_categories": [
@@ -292,293 +956,49 @@
     {
       "id": 2,
       "name": "Data Science"
+    },
+    {
+      "id": 3,
+      "name": "DevOps"
+    },
+    {
+      "id": 4,
+      "name": "Backend"
+    },
+    {
+      "id": 5,
+      "name": "Frontend"
+    },
+    {
+      "id": 6,
+      "name": "QA"
     }
   ],
   "t5_reviews": [
     {
       "id": 1,
-      "courseId": 1,
-      "userId": 1,
-      "text": "Nice course",
+      "courseId": 2,
+      "author": "Iryna P.",
+      "date": "2026-09",
+      "rating": 4,
+      "text": "Code review was the best part. I rewrote my serializers twice and finally understood why."
+    },
+    {
+      "id": 2,
+      "courseId": 2,
+      "author": "Dmytro K.",
+      "date": "2026-08",
       "rating": 5,
-      "date": "2025-08-15"
-    }
-  ],
-  "t5_enrollments": [
-    {
-      "id": 1,
-      "courseId": 1,
-      "userId": 1,
-      "date": "2025-08-16"
-    }
-  ],
-  "t6_articles": [
-    {
-      "id": 1,
-      "title": "New AI model",
-      "sourceId": 1,
-      "topicId": 1,
-      "date": "2025-09-01",
-      "tags": [
-        "ai",
-        "ml"
-      ],
-      "bookmarked": false
-    },
-    {
-      "id": 2,
-      "title": "Ethics in AI",
-      "sourceId": 2,
-      "topicId": 2,
-      "date": "2025-09-02",
-      "tags": [
-        "ethics"
-      ],
-      "bookmarked": true
-    }
-  ],
-  "t6_sources": [
-    {
-      "id": 1,
-      "name": "AI Times"
-    },
-    {
-      "id": 2,
-      "name": "Tech Daily"
-    }
-  ],
-  "t6_topics": [
-    {
-      "id": 1,
-      "name": "Models"
-    },
-    {
-      "id": 2,
-      "name": "Ethics"
-    }
-  ],
-  "t6_bookmarks": [
-    {
-      "id": 1,
-      "articleId": 2,
-      "userId": 1,
-      "date": "2025-09-03"
-    }
-  ],
-  "t7_tools": [
-    {
-      "id": 1,
-      "name": "Regex Tester",
-      "categoryId": 1,
-      "stars": 120,
-      "tags": [
-        "regex",
-        "testing"
-      ]
-    },
-    {
-      "id": 2,
-      "name": "JSON Formatter",
-      "categoryId": 1,
-      "stars": 220,
-      "tags": [
-        "json",
-        "format"
-      ]
-    }
-  ],
-  "t7_categories": [
-    {
-      "id": 1,
-      "name": "Utilities"
-    },
-    {
-      "id": 2,
-      "name": "Security"
-    }
-  ],
-  "t7_snippets": [
-    {
-      "id": 1,
-      "toolId": 1,
-      "title": "Email regex",
-      "code": "/^\\S+@\\S+\\.\\S+$/"
-    },
-    {
-      "id": 2,
-      "toolId": 2,
-      "title": "Pretty print",
-      "code": "JSON.stringify(obj, null, 2)"
-    }
-  ],
-  "t8_markets": [
-    {
-      "id": 1,
-      "name": "Spot"
-    },
-    {
-      "id": 2,
-      "name": "Futures"
-    }
-  ],
-  "t8_pairs": [
-    {
-      "id": 1,
-      "marketId": 1,
-      "symbol": "BTC/USDT",
-      "price": 64000,
-      "change24h": -0.6
-    },
-    {
-      "id": 2,
-      "marketId": 1,
-      "symbol": "ETH/USDT",
-      "price": 3200,
-      "change24h": 1.1
-    }
-  ],
-  "t8_orders": [
-    {
-      "id": 1,
-      "pairId": 1,
-      "side": "buy",
-      "qty": 0.002,
-      "price": 63500,
-      "status": "filled",
-      "date": "2025-09-04"
-    },
-    {
-      "id": 2,
-      "pairId": 2,
-      "side": "sell",
-      "qty": 0.1,
-      "price": 3250,
-      "status": "open",
-      "date": "2025-09-05"
-    }
-  ],
-  "t8_balances": [
-    {
-      "id": 1,
-      "asset": "USDT",
-      "amount": 1000,
-      "userId": 1
-    },
-    {
-      "id": 2,
-      "asset": "BTC",
-      "amount": 0.01,
-      "userId": 1
-    }
-  ],
-  "t8_trades": [
-    {
-      "id": 1,
-      "orderId": 1,
-      "pairId": 1,
-      "price": 63500,
-      "qty": 0.002,
-      "date": "2025-09-04"
-    }
-  ],
-  "t9_jobs": [
-    {
-      "id": 1,
-      "title": "Frontend Developer",
-      "companyId": 1,
-      "location": "Remote",
-      "salary": 3000,
-      "tags": [
-        "react",
-        "css"
-      ],
-      "date": "2025-08-29"
-    },
-    {
-      "id": 2,
-      "title": "Backend Engineer",
-      "companyId": 2,
-      "location": "Hybrid",
-      "salary": 3500,
-      "tags": [
-        "node",
-        "db"
-      ],
-      "date": "2025-08-30"
-    }
-  ],
-  "t9_companies": [
-    {
-      "id": 1,
-      "name": "Startly"
-    },
-    {
-      "id": 2,
-      "name": "TechNova"
-    }
-  ],
-  "t9_applications": [
-    {
-      "id": 1,
-      "jobId": 1,
-      "name": "Jane",
-      "email": "jane@example.com",
-      "cvUrl": "#",
-      "date": "2025-09-01"
-    }
-  ],
-  "t10_recipes": [
-    {
-      "id": 1,
-      "title": "Pasta Primavera",
-      "time": 25,
-      "calories": 520,
-      "tagIds": [
-        1
-      ],
-      "date": "2025-08-10"
-    },
-    {
-      "id": 2,
-      "title": "Chicken Salad",
-      "time": 15,
-      "calories": 320,
-      "tagIds": [
-        2
-      ],
-      "date": "2025-08-11"
-    }
-  ],
-  "t10_ingredients": [
-    {
-      "id": 1,
-      "name": "Pasta"
-    },
-    {
-      "id": 2,
-      "name": "Chicken"
+      "text": "The final project helped me prepare for my first backend interview."
     },
     {
       "id": 3,
-      "name": "Tomato"
+      "courseId": 2,
+      "author": "Sofia L.",
+      "date": "2026-09",
+      "rating": 5,
+      "text": "Great structure and helpful feedback from the instructor."
     }
   ],
-  "t10_tags": [
-    {
-      "id": 1,
-      "name": "vegetarian"
-    },
-    {
-      "id": 2,
-      "name": "keto"
-    }
-  ],
-  "t10_favorites": [
-    {
-      "id": 1,
-      "recipeId": 2,
-      "userId": 1,
-      "date": "2025-08-12"
-    }
-  ]
+  "t5_enrollments": []
 }

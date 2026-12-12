@@ -9,6 +9,8 @@
     content="Enroll in the Python for Backend course at IT School."
   >
   <script type="module" src="/src/js/mobile-ui.js"></script>
+  <script type="module" src="/src/js/enrollment.js"></script>
+
   <title>IT School | Enrollment</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +18,6 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="/src/styles/main.scss">
-
   <link rel="stylesheet" href="/src/styles/main.scss">
 </head>
 
@@ -33,7 +33,7 @@
           </li>
 
           <li>
-            <a href="courses.html">Courses</a>
+            <a href="courses.html#/list">Courses</a>
           </li>
 
           <li>
@@ -53,8 +53,8 @@
       </h1>
 
       <p>
-        Fill in your details and choose how to pay.
-        You will get a confirmation by email.
+        Fill in your details and select a payment plan.
+        This is a demo form; no payment is collected and no email is sent.
       </p>
     </header>
 
@@ -83,6 +83,9 @@
               autocomplete="name"
               placeholder="Input"
               required
+              minlength="2"
+              maxlength="80"
+              pattern=".*\S.*\S.*"
             >
           </div>
 
@@ -98,6 +101,7 @@
               autocomplete="email"
               placeholder="Input"
               required
+              maxlength="120"
             >
           </div>
 
@@ -113,6 +117,8 @@
               autocomplete="tel"
               placeholder="Input"
               required
+              pattern="[+]?[0-9]{9,15}"
+              maxlength="16"
             >
           </div>
 
@@ -143,6 +149,24 @@
               </option>
             </select>
           </div>
+
+          <div class="form-field">
+            <label for="years-experience">
+              Years of experience
+            </label>
+
+            <input
+              id="years-experience"
+              name="yearsExperience"
+              type="number"
+              min="0"
+              max="50"
+              step="1"
+              value="0"
+              required
+            >
+          </div>
+
         </fieldset>
 
         <fieldset class="payment">
